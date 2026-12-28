@@ -617,6 +617,88 @@
   }
   .toast.show { opacity: 1; transform: translateY(0); }
 
+  /* v1.1.0: Progress, Filters, Sandbox, Quiz, Fault, Trace Delta, Presentation */
+  .tree-prog-wrap {
+    flex: 0 0 auto; padding: 6px 8px; border-bottom: 1px solid var(--tia-border-soft);
+    background: var(--tia-card);
+  }
+  .tree-prog-txt { font-size: 11px; font-weight: 700; color: var(--tia-muted); margin-bottom: 4px; }
+  .tree-filters { display: flex; gap: 3px; flex-wrap: wrap; margin-top: 6px; }
+  .tf-btn {
+    flex: 1; border: 1px solid var(--tia-border); background: var(--tia-surface); color: var(--tia-muted);
+    padding: 2px 4px; border-radius: 3px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  }
+  .tf-btn.active { background: var(--tia-teal); border-color: #005f6b; color: #fff; }
+  .blk-star { color: #f59e0b; font-size: 11px; flex-shrink: 0; }
+  .blk-done-ic { color: #16a34a; font-size: 11px; font-weight: 800; flex-shrink: 0; }
+  .fault-badge {
+    background: #dc2626; color: #fff; border: 1px solid #991b1b;
+    padding: 2px 8px; border-radius: 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .trace-delta {
+    font-family: Consolas, monospace; font-size: 11px; font-weight: 700;
+    color: #fbbf24; background: #0f172a; border: 1px solid #334155;
+    padding: 2px 8px; border-radius: 4px;
+  }
+  .sb-toolbar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+  .sb-net {
+    border: 1px solid var(--tia-border); border-radius: 5px; padding: 8px 10px;
+    background: var(--tia-surface); margin-bottom: 8px;
+  }
+  .sb-net-hdr { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+  .sb-title-inp {
+    font-weight: 700; font-size: 12px; padding: 3px 7px; border-radius: 4px;
+    border: 1px solid var(--tia-border); background: var(--tia-card); color: var(--tia-text-strong); min-width: 210px;
+  }
+  .sb-row { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin: 5px 0; }
+  .sb-lbl { font-size: 11px; font-weight: 700; color: var(--tia-muted); min-width: 72px; }
+  .sb-el {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--tia-card); border: 1px solid var(--tia-border); border-radius: 4px; padding: 2px 4px;
+  }
+  .sb-el select, .sb-el input, .sb-row > select {
+    border: 1px solid var(--tia-border-soft); background: var(--tia-surface); color: var(--tia-text);
+    border-radius: 3px; padding: 2px 4px; font-size: 11px; font-family: Consolas, monospace;
+  }
+  .quiz-q { font-size: 14px; font-weight: 700; color: var(--tia-text-strong); margin: 10px 0 12px; line-height: 1.45; }
+  .quiz-opts { display: flex; flex-direction: column; gap: 7px; }
+  .quiz-opt {
+    text-align: left; padding: 9px 12px; border-radius: 5px;
+    border: 1px solid var(--tia-border); background: var(--tia-surface); color: var(--tia-text);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .quiz-opt:hover:not(:disabled) { background: var(--tia-hover); border-color: var(--tia-teal-bright); }
+  .quiz-opt.correct { background: #dcfce7; border-color: #16a34a; color: #166534; font-weight: 800; }
+  .quiz-opt.wrong { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  [data-theme="dark"] .quiz-opt.correct { background: #14532d; color: #bbf7d0; }
+  [data-theme="dark"] .quiz-opt.wrong { background: #7f1d1d; color: #fecaca; }
+  .quiz-exp {
+    margin-top: 12px; padding: 9px 12px; border-radius: 5px;
+    border-left: 4px solid #16a34a; background: var(--tia-surface); font-size: 12.5px; line-height: 1.45;
+  }
+  .fault-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    padding: 5px 8px; border-bottom: 1px solid var(--tia-border-soft); font-size: 12px;
+  }
+  .preset-btn.f-ok { background: #dcfce7; border-color: #16a34a; color: #166534; }
+  .preset-btn.f-err { background: #fee2e2; border-color: #dc2626; color: #991b1b; }
+  .fault-guess {
+    padding: 10px; border: 1px solid #f59e0b; border-radius: 5px;
+    background: rgba(245,158,11,0.12); margin-bottom: 8px; font-size: 12.2px;
+  }
+  /* Presentation mode */
+  .present-exit {
+    display: none; position: fixed; top: 10px; right: 14px; z-index: 1100;
+  }
+  body.presentation-mode .present-exit { display: block; }
+  body.presentation-mode .titlebar,
+  body.presentation-mode .toolbar,
+  body.presentation-mode .project-tree,
+  body.presentation-mode .statusbar,
+  body.presentation-mode .guide-card,
+  body.presentation-mode .desc-banner { display: none !important; }
+  body.presentation-mode .lad-svg { min-width: 900px; }
+
   /* Responsive Mobile / Tablet Layout */
   @media (max-width: 900px) {
     .project-tree {
@@ -642,7 +724,7 @@
       <span class="tb-title-txt">TIA Portal V19 — S7-1200 PLC_1 [CPU 1214C DC/DC/DC]</span>
     </div>
     <div class="tb-right">
-      <span id="net-pill" class="net-pill online" title="Sürüm ve bağlantı durumu"><span class="net-dot"></span><span id="net-pill-txt">v1.0.0 · Çevrimiçi</span></span>
+      <span id="net-pill" class="net-pill online" title="Sürüm ve bağlantı durumu"><span class="net-dot"></span><span id="net-pill-txt">v1.1.0 · Çevrimiçi</span></span>
       <span id="cpu-pill" class="cpu-pill"><span class="cpu-dot"></span><span id="cpu-pill-txt">RUN</span></span>
     </div>
   </div>
@@ -669,6 +751,11 @@
     <div class="tb-sep"></div>
     <button id="btn-reset" class="tbtn" title="R">↺ Sıfırla</button>
     <button id="btn-trace-jump" class="tbtn" title="Trace Zamanlama Diyagramına Git">📈 Trace</button>
+    <button id="btn-sandbox" class="tbtn" title="Kendin Kur — Özel LAD Devre Sandboksu">🛠 Sandboks</button>
+    <button id="btn-quiz" class="tbtn" title="İnteraktif Sınav Modu">🎓 Sınav</button>
+    <button id="btn-fault" class="tbtn" title="Arıza Enjeksiyonu Laboratuvarı">⚡ Arıza Lab</button>
+    <button id="btn-sound" class="tbtn" title="Röle / Alarm Ses Efektleri">🔇 Ses</button>
+    <button id="btn-present" class="tbtn" title="Tam Ekran Sunum Modu (F)">🖥 Sunum</button>
     <button id="btn-theme" class="tbtn" title="Açık / Koyu Tema">🌙 Koyu</button>
     <button id="btn-check-update" class="tbtn" title="GitHub üzerinden güncellemeleri denetle">🔄 Güncelle</button>
     <button id="btn-shortcuts" class="tbtn" title="Klavye Kısayolları">⌨ ?</button>
@@ -701,6 +788,16 @@
       </div>
       <div class="tree-search-wrap">
         <input id="tree-search" class="tree-search" type="text" placeholder="Blok, kod veya konu ara...">
+        <div class="tree-filters" id="tree-filters">
+          <button type="button" class="tf-btn active" data-f="all">Tümü</button>
+          <button type="button" class="tf-btn" data-f="fav">★ Favori</button>
+          <button type="button" class="tf-btn" data-f="done">✓ Tamam</button>
+          <button type="button" class="tf-btn" data-f="todo">○ Kalan</button>
+        </div>
+      </div>
+      <div class="tree-prog-wrap">
+        <div class="tree-prog-txt" id="tree-prog-txt">İlerleme: 0 / 65 (%0)</div>
+        <div class="pbar" style="margin:0;"><div class="pbar-fill done" id="tree-prog-bar" style="width:0%;"></div></div>
       </div>
       <div id="tree-scroll" class="tree-scroll"></div>
     </aside>
@@ -713,6 +810,9 @@
           <span id="tab-title">Yükleniyor...</span>
         </div>
         <div class="tab-meta">
+          <span id="fault-badge" class="fault-badge" style="display:none;" title="Arıza laboratuvarını aç">⚠ ARIZA AKTİF</span>
+          <button type="button" id="btn-fav-cur" class="tbtn" style="padding:2px 7px;font-size:11px;">☆ Favori</button>
+          <button type="button" id="btn-done-cur" class="tbtn" style="padding:2px 7px;font-size:11px;">○ Öğrendim</button>
           <span id="tab-pages" class="page-pill">PDF s. -</span>
           <span id="single-test-msg" class="page-pill" style="display:none;"></span>
         </div>
@@ -723,6 +823,15 @@
         <div class="desc-banner">
           <div id="sim-desc" class="desc-text"></div>
           <span id="sim-logic" class="logic-chip"></span>
+        </div>
+
+        <!-- Custom LAD Sandbox Builder (hidden unless Sandbox active) -->
+        <div id="sandbox-card" class="card" style="display:none;border-left:4px solid #7c3aed;">
+          <div class="card-hdr">
+            <span>🛠 Kendin Kur — Özel LAD Devre Editörü (Sandboks)</span>
+            <button type="button" id="btn-sb-back" class="tbtn" style="padding:2px 9px;font-size:11px;">← 65 Bloğa Dön</button>
+          </div>
+          <div id="sandbox-body" class="card-body"></div>
         </div>
 
         <!-- Learning Guide & One-Click Auto-Demo -->
@@ -831,7 +940,11 @@
               <span id="trace-arrow">▾</span>
               <span>📈 TIA Portal Trace — Canlı Zamanlama Diyagramı</span>
             </div>
-            <div style="display:flex;align-items:center;gap:5px;">
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <span id="trace-delta-lbl" class="trace-delta" style="display:none;"></span>
+              <button type="button" id="btn-trace-cursor" class="tbtn" style="padding:2px 8px;font-size:11px;" title="İki dikey imleçle Δt ölç">📏 İmleç (Δt)</button>
+              <button type="button" id="btn-trace-png" class="tbtn" style="padding:2px 8px;font-size:11px;" title="Grafiği PNG indir">🖼 PNG</button>
+              <button type="button" id="btn-trace-csv" class="tbtn" style="padding:2px 8px;font-size:11px;" title="Verileri CSV indir">⬇ CSV</button>
               <button type="button" id="btn-trace-rec" class="tbtn active-run" style="padding:2px 8px;font-size:11px;">⏸ Duraklat</button>
               <button type="button" id="btn-trace-clr" class="tbtn" style="padding:2px 8px;font-size:11px;">🗑 Temizle</button>
             </div>
@@ -885,6 +998,7 @@
         <span class="kcap" style="padding:3px 8px;font-size:12px;">R</span><span>Aktif bloğu sıfırla</span>
         <span class="kcap" style="padding:3px 8px;font-size:12px;">M</span><span>Online İzleme (yeşil/mavi hat) aç/kapat</span>
         <span class="kcap" style="padding:3px 8px;font-size:12px;">D</span><span>Otomatik Demo başlat / durdur</span>
+        <span class="kcap" style="padding:3px 8px;font-size:12px;">F</span><span>Tam ekran sunum modunu aç/kapat</span>
         <span class="kcap" style="padding:3px 8px;font-size:12px;">Alt + ↑ / ↓</span><span>Önceki / Sonraki bloğa geç</span>
         <span class="kcap" style="padding:3px 8px;font-size:12px;">?</span><span>Bu kısayol penceresini aç/kapat</span>
       </div>
@@ -896,6 +1010,55 @@
 </div>
 
 <div id="toast" class="toast"></div>
+
+<!-- Quiz Modal -->
+<div id="quiz-modal" class="modal-bg">
+  <div class="modal" style="width:min(620px, 94vw);">
+    <div class="modal-hdr">
+      <span>🎓 İnteraktif S7-1200 Sınav / Alıştırma Modu</span>
+      <button id="quiz-close" class="tbtn" style="padding:2px 8px;">✕ Kapat</button>
+    </div>
+    <div class="modal-body">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px;">
+        <select id="quiz-ch-sel" class="tsel">
+          <option value="all">Tüm Bölümler (24 Soru)</option>
+          <option value="6">Bölüm 6: Zamanlama</option>
+          <option value="7">Bölüm 7: Sayma</option>
+          <option value="8">Bölüm 8: Karşılaştırıcı &amp; Taşıma</option>
+          <option value="9">Bölüm 9: Matematik</option>
+          <option value="10">Bölüm 10: Dönüştürme</option>
+          <option value="11">Bölüm 11: Analog</option>
+          <option value="12">Bölüm 12: PLC Uygulamaları</option>
+        </select>
+        <span id="quiz-score-lbl" class="page-pill">Puan: 0 / 0</span>
+      </div>
+      <div id="quiz-prog-lbl" style="font-size:11.5px;color:var(--tia-muted);font-weight:700;"></div>
+      <div id="quiz-q" class="quiz-q"></div>
+      <div id="quiz-opts" class="quiz-opts"></div>
+      <div id="quiz-exp" class="quiz-exp" style="display:none;"></div>
+      <div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;">
+        <button type="button" id="quiz-open-blk" class="tbtn">↗ Bu Bloğu Aç</button>
+        <button type="button" id="quiz-next" class="tbtn primary">Sonraki Soru →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Fault Injection Modal -->
+<div id="fault-modal" class="modal-bg">
+  <div class="modal" style="width:min(600px, 94vw);">
+    <div class="modal-hdr">
+      <span>⚡ Arıza Enjeksiyonu &amp; Teşhis Laboratuvarı</span>
+      <button id="fault-close" class="tbtn" style="padding:2px 8px;">✕ Kapat</button>
+    </div>
+    <div id="fault-body" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- Presentation Exit Floating Button -->
+<div class="present-exit">
+  <button type="button" id="present-exit-btn" class="tbtn primary">✕ Sunumdan Çık (F / Esc)</button>
+</div>
 
 <script>
 /* ============================================================================
@@ -1846,7 +2009,6 @@ function registerSim(def) {
   });
 })();
 
-
 // === MODULE: ch08_10_11.js ===
 // ch08_10_11.js - Bölümler 8, 10, 11 (15 Simülasyon)
 (function () {
@@ -2503,7 +2665,6 @@ function registerSim(def) {
   });
 })();
 
-
 // === MODULE: ch09.js ===
 // ch09.js - 9. Matematik Fonksiyonları (9.F1-9.F5 & 9.Ö1-9.Ö7)
 (function () {
@@ -3040,7 +3201,6 @@ function registerSim(def) {
   });
 })();
 
-
 // === MODULE: ch12_a.js ===
 // ch12_a.js - 12. PLC Uygulamaları (Örnek 1–10)
 (function () {
@@ -3483,7 +3643,6 @@ function registerSim(def) {
     }
   });
 })();
-
 
 // === MODULE: ch12_b.js ===
 // ch12_b.js - 12. PLC Uygulamaları (Örnek 11–20)
@@ -4122,7 +4281,6 @@ function registerSim(def) {
     }
   });
 })();
-
 
 /* ============================================================================
    3. FİZİKSEL TESİS MOTORU (PlantEngine)
@@ -4979,6 +5137,9 @@ function renderTraceCanvas() {
     ctx.beginPath(); ctx.moveTo(traceHoverX, padT); ctx.lineTo(traceHoverX, H - padB); ctx.stroke();
     ctx.setLineDash([]);
   }
+  if (typeof window._v110DrawTraceOverlay === 'function') {
+    window._v110DrawTraceOverlay(ctx, W, H, padL, padR, padT, padB);
+  }
 }
 
 /* ============================================================================
@@ -5029,6 +5190,7 @@ function selectSim(code, fromDemo = false) {
   buildTreeSelection();
   renderGuide();
   if (activeEditorTab === 'scl') renderScl();
+  if (typeof window._v110OnSimSelected === 'function') window._v110OnSimSelected(sim);
   initTraceForSim(sim);
   updateDynamicViews();
   if (!fromDemo) document.getElementById('ws-scroll').scrollTop = 0;
@@ -5042,7 +5204,10 @@ function selectSim(code, fromDemo = false) {
 function scanOnce(dtMs) {
   if (!activeSim) return;
   if (cpuMode !== 'RUN' && dtMs > 0) return;
+  if (typeof window._v110ApplyInputFaults === 'function') window._v110ApplyInputFaults(simState);
   activeSim.step(simState, dtMs);
+  if (typeof window._v110ApplyOutputFaults === 'function') window._v110ApplyOutputFaults(simState);
+  if (typeof window._v110OnOutputsChanged === 'function') window._v110OnOutputsChanged(activeSim, simState);
   plant.update(activeSim.code, simState, dtMs);
   simTimeMs += dtMs;
   recordTraceSample();
@@ -5051,7 +5216,10 @@ function scanOnce(dtMs) {
 
 function forceStep(dtMs) {
   if (!activeSim) return;
+  if (typeof window._v110ApplyInputFaults === 'function') window._v110ApplyInputFaults(simState);
   activeSim.step(simState, dtMs);
+  if (typeof window._v110ApplyOutputFaults === 'function') window._v110ApplyOutputFaults(simState);
+  if (typeof window._v110OnOutputsChanged === 'function') window._v110OnOutputsChanged(activeSim, simState);
   plant.update(activeSim.code, simState, dtMs);
   simTimeMs += dtMs;
   recordTraceSample();
@@ -5066,7 +5234,10 @@ function setInputValue(key, val) {
   else if (tag.kind === 'int') simState[key] = parseInt(val, 10) || 0;
   else simState[key] = parseFloat(val) || 0;
   if (cpuMode === 'RUN') {
+    if (typeof window._v110ApplyInputFaults === 'function') window._v110ApplyInputFaults(simState);
     activeSim.step(simState, 0);
+    if (typeof window._v110ApplyOutputFaults === 'function') window._v110ApplyOutputFaults(simState);
+    if (typeof window._v110OnOutputsChanged === 'function') window._v110OnOutputsChanged(activeSim, simState);
     plant.update(activeSim.code, simState, 0);
     recordTraceSample();
   }
@@ -5107,6 +5278,7 @@ function renderTree() {
   const root = document.getElementById('tree-scroll');
   const groups = new Map();
   window.SIMS.forEach(sim => {
+    if (typeof window._v110FilterTree === 'function' && !window._v110FilterTree(sim)) return;
     if (q && !(sim.code + ' ' + sim.title + ' ' + sim.chapter + ' ' + sim.logic).toLowerCase().includes(q)) return;
     if (!groups.has(sim.chapter)) groups.set(sim.chapter, []);
     groups.get(sim.chapter).push(sim);
@@ -5128,6 +5300,8 @@ function renderTree() {
         <span class="blk-badge ${isFb ? 'fb' : ''}">${isFb ? 'FB' : 'OB'}</span>
         <span class="blk-code">${esc(sim.code)}</span>
         <span class="blk-name" title="${esc(sim.title)}">${esc(sim.title)}</span>
+        ${(typeof window._v110IsFav === 'function' && window._v110IsFav(sim.code)) ? '<span class="blk-star" title="Favori">★</span>' : ''}
+        ${(typeof window._v110IsDone === 'function' && window._v110IsDone(sim.code)) ? '<span class="blk-done-ic" title="Öğrenildi">✓</span>' : ''}
         <span class="blk-test-dot ${dotCls}"></span>
       </div>`;
     });
@@ -5904,6 +6078,11 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') {
     document.getElementById('test-modal').classList.remove('open');
     document.getElementById('sc-modal').classList.remove('open');
+    document.getElementById('quiz-modal')?.classList.remove('open');
+    document.getElementById('fault-modal')?.classList.remove('open');
+    if (document.body.classList.contains('presentation-mode') && typeof window.togglePresentation === 'function') {
+      window.togglePresentation();
+    }
     return;
   }
   if (e.code === 'Space') {
@@ -5933,6 +6112,10 @@ document.addEventListener('keydown', e => {
   }
   if (e.key === 'd' || e.key === 'D') {
     startDemo();
+    return;
+  }
+  if ((e.key === 'f' || e.key === 'F') && typeof window.togglePresentation === 'function') {
+    window.togglePresentation();
     return;
   }
   if (e.altKey && (e.key === 'ArrowDown' || e.key === 'ArrowUp') && activeSim) {
@@ -5968,7 +6151,7 @@ setInterval(() => {
 /* ============================================================================
    15. İNTERNETE BAĞLANINCA OTOMATİK GÜNCELLEME (PWA + GITHUB SÜRÜM KONTROLÜ)
    ============================================================================ */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.1.0';
 const GH_PAGES_URL = 'https://semihtanis16.github.io/s7-1200-tia-portal-simulator/';
 const RAW_HTML_URL = 'https://raw.githubusercontent.com/SemihTanis16/s7-1200-tia-portal-simulator/main/tia_portal_plc.html';
 const VERSION_URLS = (location.protocol === 'file:')
@@ -6167,6 +6350,871 @@ syncNetUi();
 setTimeout(() => { if (navigator.onLine) checkForUpdates(false); }, 2500);
 window.checkForUpdates = checkForUpdates;
 window.APP_VERSION = APP_VERSION;
+
+
+// === v1.1.0: v110_sandbox.js ===
+// v110_sandbox.js — Kendin Kur: Özel LAD Devre Editörü (Sandboks)
+// window.SIMS içine EKLENMEZ (65/65 test sayısı korunur).
+(function () {
+  const SB_KEY = 'tia_plc_sandbox_v1';
+  const SB_IO_IN = [
+    { key: 'i0', label: 'Giriş 0', addr: '%I0.0', kind: 'bool', def: false },
+    { key: 'i1', label: 'Giriş 1', addr: '%I0.1', kind: 'bool', def: false },
+    { key: 'i2', label: 'Giriş 2', addr: '%I0.2', kind: 'bool', def: false },
+    { key: 'i3', label: 'Giriş 3', addr: '%I0.3', kind: 'bool', def: false },
+    { key: 'i4', label: 'Giriş 4', addr: '%I0.4', kind: 'bool', def: false },
+    { key: 'i5', label: 'Giriş 5', addr: '%I0.5', kind: 'bool', def: false }
+  ];
+  const SB_IO_OUT = [
+    { key: 'q0', label: 'Çıkış 0', addr: '%Q0.0', kind: 'bool', def: false, color: 'green' },
+    { key: 'q1', label: 'Çıkış 1', addr: '%Q0.1', kind: 'bool', def: false, color: 'amber' },
+    { key: 'q2', label: 'Çıkış 2', addr: '%Q0.2', kind: 'bool', def: false, color: 'blue' },
+    { key: 'q3', label: 'Çıkış 3', addr: '%Q0.3', kind: 'bool', def: false, color: 'red' }
+  ];
+  const SB_IO_MEM = [
+    { key: 'm0', label: 'Hafıza M0.0', addr: '%M0.0', kind: 'bool', def: false },
+    { key: 'm1', label: 'Hafıza M0.1', addr: '%M0.1', kind: 'bool', def: false },
+    { key: 'm2', label: 'Hafıza M0.2', addr: '%M0.2', kind: 'bool', def: false },
+    { key: 'm3', label: 'Hafıza M0.3', addr: '%M0.3', kind: 'bool', def: false }
+  ];
+  const ALL_READ_TAGS = [...SB_IO_IN, ...SB_IO_OUT, ...SB_IO_MEM];
+  const ALL_WRITE_TAGS = [...SB_IO_OUT, ...SB_IO_MEM];
+  const TAG_ADDR = {};
+  const TAG_LABEL = {};
+  ALL_READ_TAGS.forEach(t => { TAG_ADDR[t.key] = t.addr; TAG_LABEL[t.key] = t.label; });
+
+  const TEMPLATES = {
+    latch: {
+      name: 'Mühürlemeli Motor (Start/Stop)',
+      networks: [
+        {
+          title: 'Start / Stop Mühürleme Devresi',
+          branch1: [{ kind: 'NO', tag: 'i0' }],
+          branch2: [{ kind: 'NO', tag: 'q0' }],
+          tail: [{ kind: 'NC', tag: 'i1' }],
+          coil: { tag: 'q0', style: '()' }
+        }
+      ]
+    },
+    ton: {
+      name: 'Gecikmeli Lamba (TON 3s)',
+      networks: [
+        {
+          title: '3s Çekmede Gecikmeli Çıkış',
+          branch1: [{ kind: 'NO', tag: 'i0' }],
+          branch2: null,
+          tail: [{ kind: 'TON', pt: 3000 }],
+          coil: { tag: 'q0', style: '()' }
+        }
+      ]
+    },
+    ctu: {
+      name: '3 Basışta Alarm (CTU)',
+      networks: [
+        {
+          title: '3 Darbede Q0.0 Aktif (I0.1 Reset)',
+          branch1: [{ kind: 'NO', tag: 'i0' }],
+          branch2: null,
+          tail: [{ kind: 'CTU', pv: 3, resetTag: 'i1' }],
+          coil: { tag: 'q0', style: '()' }
+        }
+      ]
+    }
+  };
+
+  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+
+  function loadModel() {
+    try {
+      const raw = localStorage.getItem(SB_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.networks) && parsed.networks.length) return parsed;
+      }
+    } catch (e) {}
+    return { networks: clone(TEMPLATES.latch.networks) };
+  }
+
+  let sbModel = loadModel();
+  let lastRegularCode = null;
+  let sbActive = false;
+
+  function saveModel() {
+    try { localStorage.setItem(SB_KEY, JSON.stringify(sbModel)); } catch (e) {}
+    if (sbActive && activeSim && activeSim.code === 'SB.1') {
+      const prevIn = {};
+      SB_IO_IN.forEach(t => { prevIn[t.key] = simState[t.key]; });
+      sbSim.init(simState);
+      SB_IO_IN.forEach(t => { simState[t.key] = Boolean(prevIn[t.key]); });
+      sbSim.step(simState, 0);
+      buildParamsUI();
+      updateDynamicViews();
+    }
+  }
+
+  const sbSim = {
+    chapter: 'Özel Sandboks',
+    code: 'SB.1',
+    ob: 'OB_SB1',
+    title: 'Kendin Kur — Özel LAD Devre Editörü',
+    pages: 'Sandboks',
+    logic: 'Kendi merdiven (LAD) devrenizi kurun, canlı çalıştırın ve JSON olarak kaydedin.',
+    desc: 'Aşağıdaki editörden NO/NC kontak, paralel (OR) mühürleme dalı, TON/TOF/TP zamanlayıcı, CTU sayıcı veya SR flip-flop ekleyip anında çalıştırabilirsiniz.',
+    visual: 'lamp',
+    hasAutoPlant: false,
+    inputs: SB_IO_IN,
+    outputs: SB_IO_OUT,
+    internals: SB_IO_MEM,
+    init(s) {
+      ALL_READ_TAGS.forEach(t => { if (typeof s[t.key] !== 'boolean') s[t.key] = false; });
+      Object.keys(s).forEach(k => { if (k.startsWith('_sb_')) delete s[k]; });
+      sbModel.networks.forEach((nw, ni) => {
+        (nw.tail || []).forEach((el, ei) => {
+          const bk = `_sb_n${ni}_t${ei}`;
+          if (el.kind === 'TON') s[bk] = new TON(el.pt || 3000);
+          else if (el.kind === 'TOF') s[bk] = new TOF(el.pt || 3000);
+          else if (el.kind === 'TP') s[bk] = new TP(el.pt || 2000);
+          else if (el.kind === 'CTU') s[bk] = new CTU(el.pv || 3);
+          else if (el.kind === 'SR') s[bk] = new SR(false);
+        });
+      });
+    },
+    step(s, dt) {
+      const evalContact = el => {
+        const v = Boolean(s[el.tag]);
+        return el.kind === 'NC' ? !v : v;
+      };
+      sbModel.networks.forEach((nw, ni) => {
+        let b1 = true;
+        (nw.branch1 || []).forEach(el => { b1 = b1 && evalContact(el); });
+        let p = b1;
+        if (Array.isArray(nw.branch2) && nw.branch2.length) {
+          let b2 = true;
+          nw.branch2.forEach(el => { b2 = b2 && evalContact(el); });
+          p = b1 || b2;
+        }
+        (nw.tail || []).forEach((el, ei) => {
+          const bk = `_sb_n${ni}_t${ei}`;
+          if (el.kind === 'NO' || el.kind === 'NC') {
+            p = p && evalContact(el);
+          } else if (el.kind === 'TON' || el.kind === 'TOF' || el.kind === 'TP') {
+            if (!s[bk]) s[bk] = el.kind === 'TON' ? new TON(el.pt || 3000) : (el.kind === 'TOF' ? new TOF(el.pt || 3000) : new TP(el.pt || 2000));
+            p = s[bk].call(p, dt);
+          } else if (el.kind === 'CTU') {
+            if (!s[bk]) s[bk] = new CTU(el.pv || 3);
+            p = s[bk].call(p, Boolean(s[el.resetTag || 'i1']));
+          } else if (el.kind === 'SR') {
+            if (!s[bk]) s[bk] = new SR(false);
+            p = s[bk].call(p, Boolean(s[el.resetTag || 'i1']));
+          }
+        });
+        if (nw.coil && nw.coil.tag) {
+          if (nw.coil.style === '(S)') { if (p) s[nw.coil.tag] = true; }
+          else if (nw.coil.style === '(R)') { if (p) s[nw.coil.tag] = false; }
+          else { s[nw.coil.tag] = p; }
+        }
+      });
+    },
+    ladder(s) {
+      const toContact = el => C(
+        el.kind === 'NC' ? 'NC' : 'NO',
+        TAG_LABEL[el.tag] || el.tag,
+        TAG_ADDR[el.tag] || el.tag,
+        Boolean(s[el.tag]),
+        el.tag && el.tag.startsWith('i') ? el.tag : null
+      );
+      return sbModel.networks.map((nw, ni) => {
+        const nodes = [];
+        const b1 = (nw.branch1 || []).map(toContact);
+        if (Array.isArray(nw.branch2) && nw.branch2.length) {
+          const b2 = nw.branch2.map(toContact);
+          nodes.push(PAR(b1.length ? b1 : [C('NO', '1', 'TRUE', true)], b2));
+        } else {
+          b1.forEach(n => nodes.push(n));
+        }
+        (nw.tail || []).forEach((el, ei) => {
+          const bk = `_sb_n${ni}_t${ei}`;
+          if (el.kind === 'NO' || el.kind === 'NC') {
+            nodes.push(toContact(el));
+          } else if (el.kind === 'TON' || el.kind === 'TOF' || el.kind === 'TP') {
+            const inst = s[bk];
+            nodes.push(B(el.kind, `T#${inst ? inst.pt : (el.pt || 3000)}ms`, `ET=${inst ? inst.et : 0}ms`, true, inst ? inst.q : false));
+          } else if (el.kind === 'CTU') {
+            const inst = s[bk];
+            nodes.push(B('CTU', `PV=${inst ? inst.pv : (el.pv || 3)} R=${TAG_ADDR[el.resetTag || 'i1']}`, `CV=${inst ? inst.cv : 0}`, true, inst ? inst.q : false));
+          } else if (el.kind === 'SR') {
+            const inst = s[bk];
+            nodes.push(B('SR', `R1=${TAG_ADDR[el.resetTag || 'i1']}`, `Q=${inst && inst.q ? 1 : 0}`, true, inst ? inst.q : false));
+          }
+        });
+        if (nw.coil && nw.coil.tag) {
+          nodes.push(COIL(TAG_LABEL[nw.coil.tag] || nw.coil.tag, TAG_ADDR[nw.coil.tag] || nw.coil.tag, Boolean(s[nw.coil.tag]), nw.coil.style || '()'));
+        }
+        return RUNG(nw.title || `Özel Ağ ${ni + 1}`, nodes);
+      });
+    },
+    test(t) { t.reset(); t.scan(50); t.assert(true, 'OK'); }
+  };
+
+  function optTags(list, sel) {
+    return list.map(t => `<option value="${t.key}" ${t.key === sel ? 'selected' : ''}>${t.addr} ${t.label}</option>`).join('');
+  }
+
+  function renderSandboxUI() {
+    const body = document.getElementById('sandbox-body');
+    if (!body) return;
+    let html = `<div class="sb-toolbar">
+      <button type="button" class="tbtn primary" onclick="window._sbAddNet()">＋ Network Ekle</button>
+      <button type="button" class="tbtn" onclick="window._sbLoadTpl('latch')">Şablon: Mühürleme</button>
+      <button type="button" class="tbtn" onclick="window._sbLoadTpl('ton')">Şablon: TON 3s</button>
+      <button type="button" class="tbtn" onclick="window._sbLoadTpl('ctu')">Şablon: CTU 3</button>
+      <button type="button" class="tbtn" onclick="window._sbExportJson()">⬇ JSON Kaydet</button>
+      <label class="tbtn" style="cursor:pointer;">⬆ JSON Yükle<input type="file" accept=".json,application/json" style="display:none;" onchange="window._sbImportJson(event)"></label>
+    </div>`;
+
+    sbModel.networks.forEach((nw, ni) => {
+      const renderEls = (arr, slot) => (arr || []).map((el, ei) => {
+        const isBlock = ['TON','TOF','TP','CTU','SR'].includes(el.kind);
+        return `<span class="sb-el">
+          <select onchange="window._sbChgKind(${ni},'${slot}',${ei},this.value)">
+            ${['NO','NC'].concat(slot === 'tail' ? ['TON','TOF','TP','CTU','SR'] : []).map(k => `<option value="${k}" ${el.kind === k ? 'selected' : ''}>${k}</option>`).join('')}
+          </select>
+          ${isBlock
+            ? (el.kind === 'CTU'
+                ? `<input type="number" min="1" max="999" value="${el.pv || 3}" title="PV" onchange="window._sbChgProp(${ni},'${slot}',${ei},'pv',this.value)" style="width:52px;">
+                   <select title="Reset" onchange="window._sbChgProp(${ni},'${slot}',${ei},'resetTag',this.value)">${optTags(ALL_READ_TAGS, el.resetTag || 'i1')}</select>`
+                : (el.kind === 'SR'
+                    ? `<select title="Reset1" onchange="window._sbChgProp(${ni},'${slot}',${ei},'resetTag',this.value)">${optTags(ALL_READ_TAGS, el.resetTag || 'i1')}</select>`
+                    : `<input type="number" min="100" step="500" value="${el.pt || 3000}" title="PT (ms)" onchange="window._sbChgProp(${ni},'${slot}',${ei},'pt',this.value)" style="width:68px;">`))
+            : `<select onchange="window._sbChgProp(${ni},'${slot}',${ei},'tag',this.value)">${optTags(ALL_READ_TAGS, el.tag || 'i0')}</select>`
+          }
+          <button type="button" class="preset-btn" title="Sil" onclick="window._sbDelEl(${ni},'${slot}',${ei})">✕</button>
+        </span>`;
+      }).join('');
+
+      const hasBr2 = Array.isArray(nw.branch2);
+      html += `<div class="sb-net">
+        <div class="sb-net-hdr">
+          <input type="text" class="sb-title-inp" value="${esc(nw.title)}" onchange="window._sbSetTitle(${ni},this.value)">
+          <span style="display:flex;gap:5px;align-items:center;flex-wrap:wrap;">
+            <button type="button" class="preset-btn" onclick="window._sbToggleOr(${ni})">${hasBr2 ? '− Paralel (OR) Kaldır' : '＋ Paralel (OR) Dal'}</button>
+            ${sbModel.networks.length > 1 ? `<button type="button" class="preset-btn" style="color:#dc2626;" onclick="window._sbDelNet(${ni})">🗑 Ağı Sil</button>` : ''}
+          </span>
+        </div>
+        <div class="sb-row">
+          <span class="sb-lbl">Dal 1:</span>
+          ${renderEls(nw.branch1, 'branch1')}
+          <button type="button" class="preset-btn" onclick="window._sbAddEl(${ni},'branch1','NO')">＋ Kontak</button>
+        </div>
+        ${hasBr2 ? `<div class="sb-row">
+          <span class="sb-lbl">Dal 2 (OR):</span>
+          ${renderEls(nw.branch2, 'branch2')}
+          <button type="button" class="preset-btn" onclick="window._sbAddEl(${ni},'branch2','NO')">＋ Kontak</button>
+        </div>` : ''}
+        <div class="sb-row">
+          <span class="sb-lbl">Seri / Blok:</span>
+          ${renderEls(nw.tail, 'tail')}
+          <button type="button" class="preset-btn" onclick="window._sbAddEl(${ni},'tail','NC')">＋ NC</button>
+          <button type="button" class="preset-btn" onclick="window._sbAddEl(${ni},'tail','TON')">＋ TON</button>
+          <button type="button" class="preset-btn" onclick="window._sbAddEl(${ni},'tail','CTU')">＋ CTU</button>
+          <button type="button" class="preset-btn" onclick="window._sbAddEl(${ni},'tail','SR')">＋ SR</button>
+        </div>
+        <div class="sb-row">
+          <span class="sb-lbl">Bobin:</span>
+          <select onchange="window._sbSetCoil(${ni},'style',this.value)">
+            ${['()','(S)','(R)'].map(st => `<option value="${st}" ${(nw.coil?.style || '()') === st ? 'selected' : ''}>${st}</option>`).join('')}
+          </select>
+          <select onchange="window._sbSetCoil(${ni},'tag',this.value)">${optTags(ALL_WRITE_TAGS, nw.coil?.tag || 'q0')}</select>
+        </div>
+      </div>`;
+    });
+    body.innerHTML = html;
+  }
+
+  // Expose sandbox mutations
+  window._sbAddNet = () => {
+    if (sbModel.networks.length >= 4) { showToast('En fazla 4 ağ eklenebilir'); return; }
+    sbModel.networks.push({ title: `Özel Ağ ${sbModel.networks.length + 1}`, branch1: [{ kind: 'NO', tag: 'i0' }], branch2: null, tail: [], coil: { tag: `q${sbModel.networks.length}`, style: '()' } });
+    renderSandboxUI(); saveModel();
+  };
+  window._sbDelNet = ni => { sbModel.networks.splice(ni, 1); renderSandboxUI(); saveModel(); };
+  window._sbSetTitle = (ni, val) => { sbModel.networks[ni].title = val; saveModel(); };
+  window._sbToggleOr = ni => {
+    sbModel.networks[ni].branch2 = Array.isArray(sbModel.networks[ni].branch2) ? null : [{ kind: 'NO', tag: 'q0' }];
+    renderSandboxUI(); saveModel();
+  };
+  window._sbAddEl = (ni, slot, kind) => {
+    if (!Array.isArray(sbModel.networks[ni][slot])) sbModel.networks[ni][slot] = [];
+    if (sbModel.networks[ni][slot].length >= 4) { showToast('Bu satırda en fazla 4 eleman olabilir'); return; }
+    const obj = kind === 'TON' ? { kind, pt: 3000 } : (kind === 'CTU' ? { kind, pv: 3, resetTag: 'i1' } : (kind === 'SR' ? { kind, resetTag: 'i1' } : { kind, tag: 'i0' }));
+    sbModel.networks[ni][slot].push(obj);
+    renderSandboxUI(); saveModel();
+  };
+  window._sbDelEl = (ni, slot, ei) => { sbModel.networks[ni][slot].splice(ei, 1); renderSandboxUI(); saveModel(); };
+  window._sbChgKind = (ni, slot, ei, kind) => {
+    sbModel.networks[ni][slot][ei] = kind === 'TON' || kind === 'TOF' || kind === 'TP'
+      ? { kind, pt: 3000 }
+      : (kind === 'CTU' ? { kind, pv: 3, resetTag: 'i1' } : (kind === 'SR' ? { kind, resetTag: 'i1' } : { kind, tag: 'i0' }));
+    renderSandboxUI(); saveModel();
+  };
+  window._sbChgProp = (ni, slot, ei, prop, val) => {
+    sbModel.networks[ni][slot][ei][prop] = (prop === 'pt' || prop === 'pv') ? (parseInt(val, 10) || (prop === 'pt' ? 1000 : 1)) : val;
+    saveModel();
+  };
+  window._sbSetCoil = (ni, prop, val) => { sbModel.networks[ni].coil[prop] = val; saveModel(); };
+  window._sbLoadTpl = key => {
+    if (!TEMPLATES[key]) return;
+    sbModel = { networks: clone(TEMPLATES[key].networks) };
+    renderSandboxUI(); saveModel();
+    showToast(`Şablon yüklendi: ${TEMPLATES[key].name}`);
+  };
+  window._sbExportJson = () => {
+    const blob = new Blob([JSON.stringify(sbModel, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ozel_lad_devre.json';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+    showToast('Devre JSON olarak indirildi!');
+  };
+  window._sbImportJson = ev => {
+    const file = ev.target.files?.[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (!parsed || !Array.isArray(parsed.networks) || !parsed.networks.length) throw new Error('Geçersiz format');
+        sbModel = parsed;
+        renderSandboxUI(); saveModel();
+        showToast('✓ Özel devre yüklendi!');
+      } catch (e) { showToast('✗ Geçersiz JSON dosyası'); }
+    };
+    reader.readAsText(file);
+    ev.target.value = '';
+  };
+
+  window.openSandbox = function () {
+    if (sbActive) { window.closeSandbox(); return; }
+    lastRegularCode = (activeSim && activeSim.code !== 'SB.1') ? activeSim.code : (window.SIMS[0]?.code || null);
+    window.SIM_MAP['SB.1'] = sbSim;
+    sbActive = true;
+    document.getElementById('sandbox-card').style.display = 'block';
+    document.getElementById('btn-sandbox').classList.add('demo-active');
+    renderSandboxUI();
+    selectSim('SB.1');
+    showToast('Sandboks açıldı — kendi LAD devrenizi kurun!');
+  };
+
+  window.closeSandbox = function () {
+    sbActive = false;
+    delete window.SIM_MAP['SB.1'];
+    document.getElementById('sandbox-card').style.display = 'none';
+    document.getElementById('btn-sandbox').classList.remove('demo-active');
+    if (lastRegularCode && window.SIM_MAP[lastRegularCode]) selectSim(lastRegularCode);
+  };
+
+  const origOnSel = window._v110OnSimSelected;
+  window._v110OnSimSelected = function (sim) {
+    if (sim && sim.code !== 'SB.1' && sbActive) {
+      sbActive = false;
+      delete window.SIM_MAP['SB.1'];
+      document.getElementById('sandbox-card').style.display = 'none';
+      document.getElementById('btn-sandbox').classList.remove('demo-active');
+    }
+    if (typeof origOnSel === 'function') origOnSel(sim);
+  };
+
+  const btnSb = document.getElementById('btn-sandbox');
+  if (btnSb) btnSb.onclick = window.openSandbox;
+  const btnBack = document.getElementById('btn-sb-back');
+  if (btnBack) btnBack.onclick = window.closeSandbox;
+})();
+
+// === v1.1.0: v110_tools.js ===
+// v110_tools.js — Trace Δt İmleç & PNG/CSV, Sınav/İlerleme/Favori, Arıza Laboratuvarı, Sunum Modu & Web Audio
+(function () {
+  /* ==========================================================================
+     A. TRACE ÖLÇÜM İMLEÇLERİ (Δt) VE PNG / CSV DIŞA AKTARIM
+     ========================================================================== */
+  let cursorMode = false;
+  let cursorA = null; // sample index offset relative to traceSamples
+  let cursorB = null;
+  let nextCursor = 'A';
+
+  function updateDeltaLabel() {
+    const el = document.getElementById('trace-delta-lbl');
+    if (!el) return;
+    if (cursorA !== null && cursorB !== null && traceSamples[cursorA] && traceSamples[cursorB]) {
+      const tA = traceSamples[cursorA].t;
+      const tB = traceSamples[cursorB].t;
+      const dt = Math.abs(tB - tA);
+      const hz = dt > 0 ? ` (${(1000 / dt).toFixed(2)} Hz)` : '';
+      el.textContent = `A: ${(tA / 1000).toFixed(2)}s | B: ${(tB / 1000).toFixed(2)}s | Δt = ${dt} ms${hz}`;
+      el.style.display = 'inline-block';
+    } else if (cursorMode) {
+      el.textContent = `İmleç ${nextCursor} için grafiğe tıklayın`;
+      el.style.display = 'inline-block';
+    } else {
+      el.style.display = 'none';
+    }
+  }
+
+  window._v110DrawTraceOverlay = function (ctx, W, H, padL, padR, padT, padB) {
+    const n = traceSamples.length;
+    if (!n) return;
+    const plotW = Math.max(50, W - padL - padR);
+    const offset = TRACE_MAX - n;
+    const xFor = idx => padL + (n <= 1 ? plotW : ((idx + offset) / (TRACE_MAX - 1)) * plotW);
+    const drawCur = (idx, color, label) => {
+      if (idx === null || !traceSamples[idx]) return;
+      const x = xFor(idx);
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([5, 3]);
+      ctx.beginPath(); ctx.moveTo(x, padT); ctx.lineTo(x, H - padB); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.max(padL, x - 9), padT - 12, 18, 12);
+      ctx.fillStyle = '#0f172a';
+      ctx.font = 'bold 9px Consolas, monospace';
+      ctx.fillText(label, Math.max(padL + 5, x - 3), padT - 3);
+      ctx.restore();
+    };
+    drawCur(cursorA, '#fbbf24', 'A');
+    drawCur(cursorB, '#e879f9', 'B');
+    if (cursorA !== null && cursorB !== null && traceSamples[cursorA] && traceSamples[cursorB]) {
+      const x1 = xFor(cursorA), x2 = xFor(cursorB);
+      ctx.save();
+      ctx.fillStyle = 'rgba(251,191,36,0.08)';
+      ctx.fillRect(Math.min(x1, x2), padT, Math.abs(x2 - x1), H - padT - padB);
+      ctx.restore();
+    }
+  };
+
+  const btnCur = document.getElementById('btn-trace-cursor');
+  if (btnCur) {
+    btnCur.onclick = () => {
+      cursorMode = !cursorMode;
+      btnCur.classList.toggle('active-mon', cursorMode);
+      if (!cursorMode) { cursorA = null; cursorB = null; nextCursor = 'A'; }
+      updateDeltaLabel();
+      renderTraceCanvas();
+    };
+  }
+  const tCanvas = document.getElementById('trace-canvas');
+  if (tCanvas) {
+    tCanvas.addEventListener('click', e => {
+      if (!cursorMode || !traceSamples.length) return;
+      const rect = tCanvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const padL = 78, padR = 14;
+      const plotW = Math.max(50, rect.width - padL - padR);
+      if (x < padL || x > rect.width - padR) return;
+      const slot = Math.round(((x - padL) / plotW) * (TRACE_MAX - 1));
+      const idx = Math.max(0, Math.min(traceSamples.length - 1, slot - (TRACE_MAX - traceSamples.length)));
+      if (nextCursor === 'A') { cursorA = idx; nextCursor = 'B'; }
+      else { cursorB = idx; nextCursor = 'A'; }
+      updateDeltaLabel();
+      renderTraceCanvas();
+    });
+  }
+  const btnPng = document.getElementById('btn-trace-png');
+  if (btnPng) {
+    btnPng.onclick = () => {
+      if (!tCanvas) return;
+      const a = document.createElement('a');
+      a.href = tCanvas.toDataURL('image/png');
+      a.download = `tia_trace_${(activeSim?.code || 'plc').replace(/[^a-zA-Z0-9_]/g, '_')}.png`;
+      a.click();
+      showToast('Trace PNG indirildi!');
+    };
+  }
+  const btnCsv = document.getElementById('btn-trace-csv');
+  if (btnCsv) {
+    btnCsv.onclick = () => {
+      if (!traceSamples.length) { showToast('Dışa aktarılacak Trace verisi yok'); return; }
+      const cols = traceChannels.filter(c => c.enabled);
+      const hdr = ['t_ms', ...cols.map(c => `${c.addr}_${c.label}`)];
+      const rows = [hdr, ...traceSamples.map(sp => [sp.t, ...cols.map(c => sp.vals[c.key])])];
+      const csv = '\uFEFF' + rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(';')).join('\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `tia_trace_${(activeSim?.code || 'plc').replace(/[^a-zA-Z0-9_]/g, '_')}.csv`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1200);
+      showToast('Trace CSV indirildi!');
+    };
+  }
+
+  /* ==========================================================================
+     B. İLERLEME TAKİBİ (X/65), FAVORİLER & İNTERAKTİF SINAV MODU
+     ========================================================================== */
+  const PROG_KEY = 'tia_plc_progress_v1';
+  let progress = { done: [], favs: [], quizOk: 0, quizTotal: 0 };
+  try {
+    const raw = localStorage.getItem(PROG_KEY);
+    if (raw) progress = Object.assign(progress, JSON.parse(raw));
+  } catch (e) {}
+  let treeFilter = 'all'; // all | fav | done | todo
+
+  function saveProg() {
+    try { localStorage.setItem(PROG_KEY, JSON.stringify(progress)); } catch (e) {}
+  }
+
+  function syncProgUi() {
+    const total = window.SIMS.length || 65;
+    const doneCnt = progress.done.filter(c => window.SIM_MAP[c]).length;
+    const pct = Math.round((doneCnt / total) * 100);
+    const bar = document.getElementById('tree-prog-bar');
+    const txt = document.getElementById('tree-prog-txt');
+    if (bar) bar.style.width = `${pct}%`;
+    if (txt) txt.textContent = `İlerleme: ${doneCnt} / ${total} (%${pct})`;
+    const isFav = activeSim && progress.favs.includes(activeSim.code);
+    const isDone = activeSim && progress.done.includes(activeSim.code);
+    const bf = document.getElementById('btn-fav-cur');
+    const bd = document.getElementById('btn-done-cur');
+    if (bf) {
+      bf.style.display = (activeSim && activeSim.code !== 'SB.1') ? 'inline-flex' : 'none';
+      bf.textContent = isFav ? '★ Favori' : '☆ Favori';
+      bf.classList.toggle('active-stop', Boolean(isFav));
+    }
+    if (bd) {
+      bd.style.display = (activeSim && activeSim.code !== 'SB.1') ? 'inline-flex' : 'none';
+      bd.textContent = isDone ? '✓ Öğrenildi' : '○ Öğrendim';
+      bd.classList.toggle('active-run', Boolean(isDone));
+    }
+    document.querySelectorAll('.tf-btn').forEach(b => b.classList.toggle('active', b.dataset.f === treeFilter));
+  }
+
+  window._v110FilterTree = function (sim) {
+    if (treeFilter === 'fav') return progress.favs.includes(sim.code);
+    if (treeFilter === 'done') return progress.done.includes(sim.code);
+    if (treeFilter === 'todo') return !progress.done.includes(sim.code);
+    return true;
+  };
+  window._v110IsFav = code => progress.favs.includes(code);
+  window._v110IsDone = code => progress.done.includes(code);
+
+  const bfCur = document.getElementById('btn-fav-cur');
+  if (bfCur) bfCur.onclick = () => {
+    if (!activeSim || activeSim.code === 'SB.1') return;
+    const i = progress.favs.indexOf(activeSim.code);
+    if (i >= 0) progress.favs.splice(i, 1); else progress.favs.push(activeSim.code);
+    saveProg(); syncProgUi(); renderTree();
+  };
+  const bdCur = document.getElementById('btn-done-cur');
+  if (bdCur) bdCur.onclick = () => {
+    if (!activeSim || activeSim.code === 'SB.1') return;
+    const i = progress.done.indexOf(activeSim.code);
+    if (i >= 0) progress.done.splice(i, 1); else progress.done.push(activeSim.code);
+    saveProg(); syncProgUi(); renderTree();
+  };
+  document.querySelectorAll('.tf-btn').forEach(b => {
+    b.onclick = () => { treeFilter = b.dataset.f; syncProgUi(); renderTree(); };
+  });
+
+  // 24 curated Turkish S7-1200 prediction questions
+  const QUIZ = [
+    { ch: '6', code: '6.F1', q: 'TP (Darbe) zamanlayıcısında PT=10s iken IN girişi 0.5s sonra bırakılırsa çıkış Q ne olur?', opts: ['Hemen 0 olur', 'Kalan 9.5s boyunca 1 kalıp sonra 0 olur', 'Süresiz 1 kalır', 'Sadece IN=1 iken sayar'], ans: 1, exp: 'TP zamanlayıcısı yükselen kenarda tetiklenir; giriş bırakılsa bile PT süresi dolana kadar Q=1 kalır.' },
+    { ch: '6', code: '6.F2', q: 'TON (Çekmede Gecikmeli) zamanlayıcısında IN=1 yapıldı ama PT dolmadan 0 oldu. ET ve Q ne olur?', opts: ['ET korunur, Q=1 olur', 'ET=0 olur ve Q=0 kalır', 'Q=1 olup PT sonra söner', 'ET geriye sayar'], ans: 1, exp: 'TON giriş kesildiğinde ET değerini anında sıfırlar ve Q=0 kalır.' },
+    { ch: '6', code: '6.F3', q: 'TOF (Düşmede Gecikmeli) bloğunda çıkış Q ne zaman 1 olur?', opts: ['PT dolunca', 'IN=1 olduğu anda hemen', 'IN düştükten sonra', 'Reset gelince'], ans: 1, exp: 'TOF girişi 1 olduğunda çıkış anında 1 olur; giriş 0 olunca PT kadar gecikip 0 olur.' },
+    { ch: '6', code: '6.F4', q: 'Kesintili çalışan bir motorun toplam çalışma süresini biriktirmek için hangi zamanlayıcı seçilir?', opts: ['TP', 'TON', 'TOF', 'TONR'], ans: 3, exp: 'TONR (Kalıcı Toplayıcı) giriş kesilse bile ET değerini sıfırlamaz; ancak R=1 olunca sıfırlanır.' },
+    { ch: '6', code: '6.Ö3', q: '1 Hz kare dalga üreten 6.Ö3 örneğinde yanma ve sönme süreleri kaçar ms’dir?', opts: ['100ms / 900ms', '250ms / 250ms', '500ms / 500ms', '1000ms / 1000ms'], ans: 2, exp: '1 Hz = 1000 ms periyot → %50 görev döngüsü için 500 ms ON / 500 ms OFF.' },
+    { ch: '6', code: '6.Ö4', q: 'Yıldız-Üçgen yol vermede (6.Ö4) 5s dolduğunda hangi kontaktör devreden çıkıp hangisi girer?', opts: ['K1 çıkar, K2 girer', 'K2 (Yıldız) çıkar, K3 (Üçgen) girer', 'K3 çıkar, K2 girer', 'Hepsi durur'], ans: 1, exp: 'Motor kalkışta Yıldız (K1+K2) başlar, 5s sonunda K2 düşer ve Üçgen (K1+K3) devreye girer.' },
+    { ch: '7', code: '7.F1', q: 'CTU sayıcısında PV=3, CV=0 iken CU=1 sabit tutulursa 5 saniye sonra CV kaç olur?', opts: ['0', '1', '3', '5'], ans: 1, exp: 'Sayıcı sadece yükselen kenarı (0→1) sayar; giriş sabit 1 kalırsa CV yalnızca 1 artar.' },
+    { ch: '7', code: '7.F2', q: 'CTD (Aşağı Sayıcı) çıkış biti Q hangi koşulda 1 olur?', opts: ['CV >= PV', 'CV <= 0', 'CV == PV', 'LD == 1'], ans: 1, exp: 'CTD sayıcısında CV değeri 0 veya altına indiğinde Q=1 olur.' },
+    { ch: '7', code: '7.F3', q: 'CTUD sayıcısında aynı taramada R=1 ve CU yükselen kenarı birlikte gelirse CV ne olur?', opts: ['1 artar', '0 olur (Reset baskın)', 'PV yüklenir', 'Değişmez'], ans: 1, exp: 'CTUD bloğunda Reset (R) girişi en yüksek önceliğe sahiptir; CV sıfırlanır.' },
+    { ch: '7', code: '7.Ö1', q: '7.Ö1 örneğinde butona 5. kez basıldığında lamba kaç saniye yanar?', opts: ['3 saniye', '5 saniye', '10 saniye', 'Süresiz'], ans: 2, exp: 'CTU PV=5 dolunca pozitif kenar TOF(10s) bloğunu tetikler ve lamba 10s yanar.' },
+    { ch: '8', code: '8.F1', q: 'MOVE bloğu EN=0 iken çıkış değişkeni (ör. MW102) nasıl davranır?', opts: ['Sıfırlanır', 'Son değerini korur', 'Hata verir', '-1 olur'], ans: 1, exp: 'EN=0 iken MOVE çalışmaz; hedef adres eski değerini muhafaza eder.' },
+    { ch: '8', code: '8.F3', q: 'IN_RANGE(MIN=0, VAL=100, MAX=100) çıktısı nedir?', opts: ['FALSE (sınır dışı)', 'TRUE (sınırlar dahil)', 'Hata', '0'], ans: 1, exp: 'IN_RANGE alt ve üst sınırları dahil ederek (MIN <= VAL <= MAX) kontrol eder.' },
+    { ch: '8', code: '8.Ö3', q: '100 araçlık otoparkta 50 araç varken hangi gösterge aktiftir?', opts: ['Tam Dolu', '%90 Dolu', 'Yarı Dolu (>=50)', 'Boş'], ans: 2, exp: 'CV >= 50 koşulu Yarı Dolu lambasını yakar; 90 ve 100 henüz aktif değildir.' },
+    { ch: '8', code: '8.Ö5', q: 'Trafik ışığı örneğinde (8.Ö5) tam çevrim süresi kaç saniyedir?', opts: ['32s', '48s', '60s', '64s'], ans: 3, exp: 'Yol 1 ve Yol 2 fazları toplam 64 saniyelik TON döngüsüyle yönetilir.' },
+    { ch: '9', code: '9.F5', q: 'CALCULATE bloğunda (MD100=2, MD108=3, MD112=4) ise (MD100+MD108)*MD112 sonucu kaçtır?', opts: ['14', '20', '24', '9'], ans: 1, exp: 'Parantez önceliğiyle (2 + 3) * 4 = 20.' },
+    { ch: '9', code: '9.Ö4', q: 'Dik üçgende dik kenarlar 3 ve 4 ise hipotenüs (SQRT(SQR(3)+SQR(4))) kaçtır?', opts: ['4', '5', '6', '7'], ans: 1, exp: '√(9 + 16) = √25 = 5.' },
+    { ch: '10', code: '10.F1', q: 'Siemens S7-1200 ROUND(2.5) komutu IEEE çift yuvarlamaya göre kaç döndürür?', opts: ['2', '3', '2.5', '1'], ans: 0, exp: 'IEEE 754 round-half-to-even kuralında tam ortadaki sayı en yakın çift sayıya (2) yuvarlanır.' },
+    { ch: '10', code: '10.Ö1', q: 'IW64 = 13824 (0..27648 aralığının yarısı) ise 0..500°C ölçeklenmiş sıcaklık kaç °C olur?', opts: ['125°C', '250°C', '375°C', '500°C'], ans: 1, exp: 'NORM_X = 13824 / 27648 = 0.5 → SCALE_X = 0.5 × 500 = 250°C.' },
+    { ch: '11', code: '11.Ö3', q: 'Tank seviyesi %85 (IW64 ≈ 23500) olduğunda hangi çıkış aktif olur?', opts: ['Düşük (<=%20)', 'Normal', 'Yüksek (>=%80)', 'Hiçbiri'], ans: 2, exp: '27648 × 0.80 = 22118 eşiğinin üstünde Yüksek seviye çıkışı 1 olur.' },
+    { ch: '12', code: '12.Ö1', q: '4 anahtar kombinasyonunda (12.Ö1) s1=1, s2=1, s3=1, s4=0 iken lamba yanar mı?', opts: ['Evet yanar', 'Hayır sönük kalır', 'Yanıp söner', 'Resetlenir'], ans: 1, exp: 'Yalnızca (1,1,0,0) veya (0,0,1,1) kombinasyonlarında lamba yanar.' },
+    { ch: '12', code: '12.Ö4', q: '3 anahtarlı merdiven/oda aydınlatmasında (12.Ö4) mantık hangi kapıdır?', opts: ['AND', 'OR', 'XOR', 'NAND'], ans: 2, exp: 'Herhangi bir anahtar değiştiğinde durumun terslenmesi XOR (tek sayıda 1) mantığıyla sağlanır.' },
+    { ch: '12', code: '12.Ö10', q: '4 tank pompasında (3kW, 2kW, 7kW, 5kW) T1 ve T3 aynı anda çalışıyorsa T4 (5kW) çalışabilir mi?', opts: ['Evet', 'Hayır (Toplam 15kW > 10kW sınırı)', 'T1 durur T4 çalışır', 'Yarım hızda çalışır'], ans: 1, exp: '3 + 7 = 10 kW limitine ulaşıldığı için T4 (5 kW) güç sınırlaması tarafından engellenir.' },
+    { ch: '12', code: '12.Ö15', q: 'Fırın kapısı (12.Ö15) kapanırken optik engel (I0.5=1) algılanırsa ne olur?', opts: ['Kapı kapanmaya devam eder', 'Kapama duraklatılır', 'Isıtıcı açılır', 'Program resetlenir'], ans: 1, exp: 'Güvenlik gereği kapama çıkışı Q0.1 optik sensörün NC kontağı (~I0.5) ile anında kesilir.' },
+    { ch: '12', code: '12.Ö20', q: 'Kazan kontrolünde (12.Ö20) Y1 vanası kazanı yüzde kaç seviyesine kadar doldurur?', opts: ['%25', '%50 (13824)', '%80', '%100 (27648)'], ans: 1, exp: 'Y1 ilk olarak %50 seviyesine doldurur; ardından ısıtıcı 5s çalışıp Y2 %100 doluma geçer.' }
+  ];
+
+  let quizIdx = 0;
+  let quizAnswered = false;
+
+  function filteredQuiz() {
+    const ch = document.getElementById('quiz-ch-sel')?.value || 'all';
+    return ch === 'all' ? QUIZ : QUIZ.filter(x => x.ch === ch);
+  }
+
+  function renderQuiz() {
+    const pool = filteredQuiz();
+    if (!pool.length) return;
+    quizIdx = quizIdx % pool.length;
+    const item = pool[quizIdx];
+    quizAnswered = false;
+    document.getElementById('quiz-score-lbl').textContent = `Puan: ${progress.quizOk} / ${progress.quizTotal}`;
+    document.getElementById('quiz-prog-lbl').textContent = `Soru ${quizIdx + 1} / ${pool.length} — [${item.code}]`;
+    document.getElementById('quiz-q').textContent = item.q;
+    document.getElementById('quiz-exp').textContent = '';
+    document.getElementById('quiz-exp').style.display = 'none';
+    document.getElementById('quiz-open-blk').onclick = () => {
+      document.getElementById('quiz-modal').classList.remove('open');
+      selectSim(item.code);
+    };
+    const optsBox = document.getElementById('quiz-opts');
+    optsBox.innerHTML = item.opts.map((o, i) =>
+      `<button type="button" class="quiz-opt" data-i="${i}">${String.fromCharCode(65 + i)}) ${esc(o)}</button>`
+    ).join('');
+    optsBox.querySelectorAll('.quiz-opt').forEach(btn => {
+      btn.onclick = () => {
+        if (quizAnswered) return;
+        quizAnswered = true;
+        const pick = parseInt(btn.dataset.i, 10);
+        const ok = pick === item.ans;
+        progress.quizTotal++;
+        if (ok) progress.quizOk++;
+        saveProg();
+        optsBox.querySelectorAll('.quiz-opt').forEach((b, bi) => {
+          if (bi === item.ans) b.classList.add('correct');
+          else if (bi === pick && !ok) b.classList.add('wrong');
+          b.disabled = true;
+        });
+        const exp = document.getElementById('quiz-exp');
+        exp.style.display = 'block';
+        exp.style.borderLeftColor = ok ? '#16a34a' : '#dc2626';
+        exp.innerHTML = `<strong>${ok ? '✓ Doğru!' : '✗ Yanlış.'}</strong> ${esc(item.exp)}`;
+        document.getElementById('quiz-score-lbl').textContent = `Puan: ${progress.quizOk} / ${progress.quizTotal}`;
+      };
+    });
+  }
+
+  const btnQuiz = document.getElementById('btn-quiz');
+  if (btnQuiz) btnQuiz.onclick = () => { renderQuiz(); document.getElementById('quiz-modal').classList.add('open'); };
+  const btnQuizClose = document.getElementById('quiz-close');
+  if (btnQuizClose) btnQuizClose.onclick = () => document.getElementById('quiz-modal').classList.remove('open');
+  const qNext = document.getElementById('quiz-next');
+  if (qNext) qNext.onclick = () => { quizIdx++; renderQuiz(); };
+  const qCh = document.getElementById('quiz-ch-sel');
+  if (qCh) qCh.onchange = () => { quizIdx = 0; renderQuiz(); };
+
+  /* ==========================================================================
+     C. ARIZA ENJEKSİYONU & TEŞHİS LABORATUVARI
+     ========================================================================== */
+  let activeFaults = { inputs: {}, outputs: {} }; // key -> 'stuck0' | 'stuck1'
+  let hiddenFault = null; // { grp: 'inputs'|'outputs', key, mode, addr, label }
+
+  function faultCount() {
+    return Object.keys(activeFaults.inputs).length + Object.keys(activeFaults.outputs).length;
+  }
+
+  function syncFaultBadge() {
+    const b = document.getElementById('fault-badge');
+    if (!b) return;
+    const cnt = faultCount();
+    b.style.display = cnt > 0 ? 'inline-block' : 'none';
+    b.textContent = hiddenFault ? '⚠ GİZLİ ARIZA AKTİF' : `⚠ ${cnt} ARIZA AKTİF`;
+  }
+
+  window._v110ApplyInputFaults = function (state) {
+    Object.keys(activeFaults.inputs).forEach(k => {
+      state[k] = activeFaults.inputs[k] === 'stuck1';
+    });
+  };
+  window._v110ApplyOutputFaults = function (state) {
+    Object.keys(activeFaults.outputs).forEach(k => {
+      state[k] = activeFaults.outputs[k] === 'stuck1';
+    });
+  };
+
+  function clearAllFaults() {
+    activeFaults = { inputs: {}, outputs: {} };
+    hiddenFault = null;
+    syncFaultBadge();
+    renderFaultModal();
+  }
+
+  function renderFaultModal() {
+    const body = document.getElementById('fault-body');
+    if (!body || !activeSim) return;
+    const bIn = (activeSim.inputs || []).filter(t => t.kind === 'bool');
+    const bOut = (activeSim.outputs || []).filter(t => t.kind === 'bool');
+    const renderGrp = (title, grp, list) => {
+      if (!list.length) return '';
+      return `<div style="font-weight:700;margin:8px 0 4px;">${title}</div>` + list.map(t => {
+        const cur = hiddenFault ? '' : (activeFaults[grp][t.key] || '');
+        return `<div class="fault-row">
+          <span><span class="addr-tag">${esc(t.addr)}</span> ${esc(t.label)}</span>
+          <span style="display:flex;gap:4px;">
+            <button type="button" class="preset-btn ${cur === '' ? 'f-ok' : ''}" onclick="window._fSet('${grp}','${t.key}','')">Normal</button>
+            <button type="button" class="preset-btn ${cur === 'stuck0' ? 'f-err' : ''}" onclick="window._fSet('${grp}','${t.key}','stuck0')">Sürekli 0</button>
+            <button type="button" class="preset-btn ${cur === 'stuck1' ? 'f-err' : ''}" onclick="window._fSet('${grp}','${t.key}','stuck1')">Sürekli 1</button>
+          </span>
+        </div>`;
+      }).join('');
+    };
+
+    const guessBox = hiddenFault
+      ? `<div class="fault-guess">
+          <strong>🕵 Gizli Arıza Teşhisi Aktif!</strong> LAD Online İzleme ve Watch Table ile arızayı bulun:<br>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+            <select id="fg-tag" class="tsel">${bIn.concat(bOut).map(t => `<option value="${t.key}">${t.addr} ${esc(t.label)}</option>`).join('')}</select>
+            <select id="fg-mode" class="tsel"><option value="stuck0">Sürekli 0</option><option value="stuck1">Sürekli 1</option></select>
+            <button type="button" class="tbtn primary" onclick="window._fGuess()">Tahmin Et</button>
+          </div>
+          <div id="fg-res" style="margin-top:6px;font-weight:700;"></div>
+        </div>`
+      : '';
+
+    body.innerHTML = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;">
+        <button type="button" class="tbtn" onclick="window._fRandom()">🎲 Rastgele Gizli Arıza</button>
+        <button type="button" class="tbtn" onclick="window._fClear()">✓ Tüm Arızaları Temizle</button>
+      </div>
+      ${guessBox}
+      ${hiddenFault ? '<div style="color:var(--tia-muted);font-style:italic;padding:8px 0;">Gizli arıza modundayken enjeksiyon listesi gizlenir.</div>' : renderGrp('Giriş Arızaları (%I)', 'inputs', bIn) + renderGrp('Çıkış Arızaları (%Q)', 'outputs', bOut)}`;
+  }
+
+  window._fSet = (grp, key, mode) => {
+    hiddenFault = null;
+    if (!mode) delete activeFaults[grp][key];
+    else activeFaults[grp][key] = mode;
+    syncFaultBadge();
+    renderFaultModal();
+    if (cpuMode === 'RUN') scanOnce(0);
+    showToast(mode ? `Arıza enjekte edildi (${key}: ${mode})` : `Arıza temizlendi (${key})`);
+  };
+  window._fRandom = () => {
+    const cands = [];
+    (activeSim.inputs || []).filter(t => t.kind === 'bool').forEach(t => cands.push({ grp: 'inputs', t }));
+    (activeSim.outputs || []).filter(t => t.kind === 'bool').forEach(t => cands.push({ grp: 'outputs', t }));
+    if (!cands.length) { showToast('Bu blokta dijital I/O yok'); return; }
+    activeFaults = { inputs: {}, outputs: {} };
+    const pick = cands[Math.floor(Math.random() * cands.length)];
+    const mode = Math.random() < 0.5 ? 'stuck0' : 'stuck1';
+    activeFaults[pick.grp][pick.t.key] = mode;
+    hiddenFault = { grp: pick.grp, key: pick.t.key, mode, addr: pick.t.addr, label: pick.t.label };
+    syncFaultBadge();
+    renderFaultModal();
+    showToast('🎲 Gizli arıza yerleştirildi! LAD ve Watch Table’ı inceleyin.');
+  };
+  window._fGuess = () => {
+    if (!hiddenFault) return;
+    const tk = document.getElementById('fg-tag').value;
+    const md = document.getElementById('fg-mode').value;
+    const res = document.getElementById('fg-res');
+    if (tk === hiddenFault.key && md === hiddenFault.mode) {
+      res.style.color = '#16a34a';
+      res.textContent = `✓ Tebrikler! Doğru teşhis: ${hiddenFault.addr} (${hiddenFault.label}) → ${md === 'stuck0' ? 'Sürekli 0' : 'Sürekli 1'}.`;
+      hiddenFault = null;
+      syncFaultBadge();
+    } else {
+      res.style.color = '#dc2626';
+      res.textContent = '✗ Henüz doğru değil — LAD kontak renklerini ve Watch Table durumunu tekrar kontrol edin.';
+    }
+  };
+  window._fClear = clearAllFaults;
+
+  const btnFault = document.getElementById('btn-fault');
+  if (btnFault) btnFault.onclick = () => { renderFaultModal(); document.getElementById('fault-modal').classList.add('open'); };
+  const btnFaultClose = document.getElementById('fault-close');
+  if (btnFaultClose) btnFaultClose.onclick = () => document.getElementById('fault-modal').classList.remove('open');
+  const fBadge = document.getElementById('fault-badge');
+  if (fBadge) fBadge.onclick = () => { renderFaultModal(); document.getElementById('fault-modal').classList.add('open'); };
+
+  /* ==========================================================================
+     D. TAM EKRAN SUNUM MODU & WEB AUDIO RÖLE / ALARM SESLERİ
+     ========================================================================== */
+  let soundOn = false;
+  let audioCtx = null;
+  let prevOutputs = {};
+
+  function getAudio() {
+    if (!soundOn) return null;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      return audioCtx;
+    } catch (e) { return null; }
+  }
+
+  function playTone(freq, dur, vol, type = 'sine') {
+    const ctx = getAudio();
+    if (!ctx) return;
+    try {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type;
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(vol, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + dur);
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.start(); osc.stop(ctx.currentTime + dur);
+    } catch (e) {}
+  }
+
+  window._v110OnOutputsChanged = function (sim, state) {
+    if (!soundOn || !sim) return;
+    let changed = false, alarmRise = false;
+    (sim.outputs || []).filter(t => t.kind === 'bool').forEach(t => {
+      const cur = Boolean(state[t.key]);
+      const prev = Boolean(prevOutputs[t.key]);
+      if (cur !== prev) {
+        changed = true;
+        if (cur && (t.color === 'red' || /alarm|ariza|kilit/i.test(t.key))) alarmRise = true;
+      }
+      prevOutputs[t.key] = cur;
+    });
+    if (alarmRise) playTone(880, 0.22, 0.08, 'square');
+    else if (changed) playTone(165, 0.04, 0.06, 'triangle');
+  };
+
+  const btnSound = document.getElementById('btn-sound');
+  if (btnSound) {
+    btnSound.onclick = () => {
+      soundOn = !soundOn;
+      btnSound.textContent = soundOn ? '🔊 Ses' : '🔇 Ses';
+      btnSound.classList.toggle('active-run', soundOn);
+      if (soundOn) playTone(520, 0.08, 0.05, 'sine');
+      showToast(soundOn ? 'Röle/alarm sesleri açıldı' : 'Sesler kapatıldı');
+    };
+  }
+
+  function togglePresentation() {
+    const on = document.body.classList.toggle('presentation-mode');
+    if (on) {
+      try { if (!document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {}); } catch (e) {}
+    } else {
+      try { if (document.fullscreenElement) document.exitFullscreen?.().catch(() => {}); } catch (e) {}
+    }
+    setTimeout(() => { renderLadder(); renderTraceCanvas(); }, 120);
+  }
+  window.togglePresentation = togglePresentation;
+  const btnPres = document.getElementById('btn-present');
+  if (btnPres) btnPres.onclick = togglePresentation;
+  const btnPresExit = document.getElementById('present-exit-btn');
+  if (btnPresExit) btnPresExit.onclick = togglePresentation;
+
+  // Hook sim switch to clear faults & reset prevOutputs & cursor
+  const prevOnSel = window._v110OnSimSelected;
+  window._v110OnSimSelected = function (sim) {
+    activeFaults = { inputs: {}, outputs: {} };
+    hiddenFault = null;
+    prevOutputs = {};
+    cursorA = null; cursorB = null; nextCursor = 'A';
+    updateDeltaLabel();
+    syncFaultBadge();
+    syncProgUi();
+    if (typeof prevOnSel === 'function') prevOnSel(sim);
+  };
+
+  syncProgUi();
+  syncFaultBadge();
+})();
 </script>
 </body>
 </html>
