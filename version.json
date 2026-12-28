@@ -1,7 +1,7 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "updatedAt": "2026-12-28",
-  "notes": "İlk GitHub sürümü: 65 S7-1200 simülasyonu, TIA Portal V19 arayüzü, Trace, SCL, PLC Tags, Otomatik Demo, Koyu Tema ve çevrimdışı PWA desteği.",
+  "notes": "v1.1.0: Kendin Kur Özel LAD Sandboksu, Trace Δt ölçüm imleçleri + PNG/CSV dışa aktarım, İnteraktif Sınav (24 soru) + X/65 İlerleme/Favoriler, Arıza Enjeksiyonu Laboratuvarı, Tam Ekran Sunum Modu ve Web Audio röle/alarm sesleri.",
   "pagesUrl": "https://semihtanis16.github.io/s7-1200-tia-portal-simulator/",
   "downloadUrl": "https://raw.githubusercontent.com/SemihTanis16/s7-1200-tia-portal-simulator/main/tia_portal_plc.html"
 }
