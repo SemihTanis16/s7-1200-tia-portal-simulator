@@ -1,0 +1,10 @@
+# Kaynak PDF (telif / boyut nedeniyle repo dışı)
+*.pdf
+PLC v1.38.pdf
+
+# Python / OS geçici dosyaları
+__pycache__/
+*.pyc
+*.pyo
+.DS_Store
+Thumbs.db
