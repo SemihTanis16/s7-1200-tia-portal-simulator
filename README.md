@@ -23,7 +23,13 @@ Programlanabilir Mantıksal Denetleyiciler (Bölüm 6–12) kapsamındaki **65 a
 - **Canlı Parametre Düzenleme (`PT / PV`):** Zamanlayıcı sürelerini (`1s/3s/5s/10s` veya özel ms) ve sayıcı `PV` değerlerini çalışma anında değiştirme.
 - **Adım Adım Öğrenme Rehberi & Tek Tıkla Otomatik Demo:** Her blokta Türkçe kullanım adımları ve zamanlamalı otomatik demo.
 - **16 Animasyonlu HMI Fiziksel Sahne + Opsiyonel Otomatik Sensör:** Hidrolik pres, fırın kapısı, asansör, konveyör, kazan, trafik ışığı, tank, osiloskop vb.
-- **Açık / Koyu Tema, `localStorage` Kalıcılık, Mobil Uyum ve Klavye Kısayolları** (`1–9`, `Space`, `R`, `M`, `D`, `Alt+↑/↓`, `?`).
+- **Açık / Koyu Tema, `localStorage` Kalıcılık, Mobil Uyum ve Klavye Kısayolları** (`1–9`, `Space`, `R`, `M`, `D`, `F`, `Alt+↑/↓`, `?`).
+- **v1.1.0 Yeni Araçlar:**
+  - **🛠 Kendin Kur — Özel LAD Sandboksu:** Sıfırdan ağ/kontak/paralel OR dal/TON/TOF/TP/CTU/SR/bobin kurma, canlı çalıştırma, 3 hazır şablon ve JSON kaydet/yükle.
+  - **📏 Trace `Δt` Ölçüm İmleçleri & PNG/CSV Dışa Aktarım:** İki dikey ölçüm imleciyle süre/frekans ölçümü ve grafik/veri indirme.
+  - **🎓 İnteraktif Sınav Modu, İlerleme Takibi (`X/65`) & Favoriler:** Bölüm bazlı 24 tahmin sorusu, öğrenildi işaretleri ve proje ağacı filtreleri.
+  - **⚡ Arıza Enjeksiyonu Laboratuvarı:** Herhangi bir dijital `%I/%Q` etiketine `Sürekli 0 / 1` arızası veya **rastgele gizli arıza** yerleştirerek teşhis pratiği.
+  - **🖥 Tam Ekran Sunum Modu (`F`) & 🔊 Web Audio Röle/Alarm Sesleri:** Ders sunumları için sade tam ekran görünüm ve harici dosyasız röle/alarm ses efektleri.
 
 ## İnternete Bağlanınca Otomatik Güncelleme Nasıl Çalışır?
 1. **Web / PWA Sürümü (Önerilen):** `sw.js` (Service Worker) ve `manifest.json` sayesinde uygulama cihazınıza kurulur ve internet yokken önbellekten açılır. İnternete bağlandığınızda (`online` olayı) arka planda GitHub’daki son sürüm denetlenir ve **✨ Yeni sürüm mevcut / hazır** şeridi ile tek tıkla güncellenir.
