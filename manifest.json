@@ -1,0 +1,18 @@
+{
+  "name": "Siemens S7-1200 TIA Portal V19 Simülatörü",
+  "short_name": "TIA PLC Sim",
+  "description": "65 etkileşimli Siemens S7-1200 PLC simülasyonu (Bölüm 6–12). Çevrimdışı çalışır ve internete bağlanınca otomatik güncellenir.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#007a87",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='28' fill='%23007a87'/%3E%3Crect x='24' y='44' width='144' height='104' rx='14' fill='%23162133'/%3E%3Ctext x='96' y='108' text-anchor='middle' fill='%234ade80' font-family='Segoe UI,Arial,sans-serif' font-size='44' font-weight='800'%3EPLC%3C/text%3E%3Ccircle cx='52' cy='68' r='8' fill='%2322c55e'/%3E%3Ccircle cx='76' cy='68' r='8' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
