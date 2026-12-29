@@ -724,7 +724,7 @@
       <span class="tb-title-txt">TIA Portal V19 — S7-1200 PLC_1 [CPU 1214C DC/DC/DC]</span>
     </div>
     <div class="tb-right">
-      <span id="net-pill" class="net-pill online" title="Sürüm ve bağlantı durumu"><span class="net-dot"></span><span id="net-pill-txt">v1.1.0 · Çevrimiçi</span></span>
+      <span id="net-pill" class="net-pill online" title="Sürüm ve bağlantı durumu"><span class="net-dot"></span><span id="net-pill-txt">v1.1.1 · Çevrimiçi</span></span>
       <span id="cpu-pill" class="cpu-pill"><span class="cpu-dot"></span><span id="cpu-pill-txt">RUN</span></span>
     </div>
   </div>
@@ -1787,8 +1787,8 @@ function registerSim(def) {
   registerSim({
     chapter: CH7, code: "7.Ö3", ob: "OB_7O3",
     title: "Örnek 3: Asansör Kabini Kişi Sayısı", pages: "s. 206-207",
-    logic: "CTUD(I0.1, I0.2, PV=10) | Q0.0(S) = ~on_kişi & ~sıfır_kişi & I0.0",
-    desc: "Sensör1 (%I0.1) girenleri, Sensör2 (%I0.2) çıkanları sayar. Kişi sayısı 0 veya >=10 ise Start (%I0.0) motoru (%Q0.0) çalıştıramaz.",
+    logic: "CTUD(I0.1, I0.2, PV=10) | Q0.0(S) = ~on_kişi & ~sıfır_kişi & I0.0 | Q0.0(R) = on_kişi | sıfır_kişi",
+    desc: "Sensör1 (%I0.1) girenleri, Sensör2 (%I0.2) çıkanları sayar. Kişi sayısı 0 veya >=10 ise Start (%I0.0) motoru (%Q0.0) çalıştıramaz ve çalışıyorsa güvenlik gereği Reset (R) ile durdurur.",
     visual: "elevator", hasAutoPlant: false,
     inputs: [
       { key: "start", label: "Start", addr: "%I0.0", kind: "bool", def: false },
@@ -1810,12 +1810,14 @@ function registerSim(def) {
     step(s) {
       [s.on_kisi, s.sifir_kisi] = s._ctud.call(s.sensor1, s.sensor2, s.reset1, s.reset2);
       s.cv = s._ctud.cv;
-      if (!s.on_kisi && !s.sifir_kisi && s.start) s.motor = true;
+      if (s.on_kisi || s.sifir_kisi) s.motor = false;
+      else if (s.start) s.motor = true;
     },
     ladder(s) {
       return [
         RUNG("NW1: Kişi Sayacı (0..10)", [PAR([C("NO", "Giren", "I0.1", s.sensor1, "sensor1")], [C("NO", "Çıkan", "I0.2", s.sensor2, "sensor2")]), B("CTUD", "PV=10", `Kişi=${s.cv}`, s.sensor1 || s.sensor2, s.on_kisi), COIL("On_kişi", "M0.2", s.on_kisi)]),
-        RUNG("NW2: Asansör Hareketi", [C("NC", "On_kişi", "M0.2", s.on_kisi), C("NC", "Sıfır_kişi", "M0.3", s.sifir_kisi), C("NO", "Start", "I0.0", s.start, "start"), COIL("Motor", "Q0.0", s.motor, "(S)")])
+        RUNG("NW2: Asansör Hareketi", [C("NC", "On_kişi", "M0.2", s.on_kisi), C("NC", "Sıfır_kişi", "M0.3", s.sifir_kisi), C("NO", "Start", "I0.0", s.start, "start"), COIL("Motor", "Q0.0", s.motor, "(S)")]),
+        RUNG("NW3: Güvenlik Durdurma (0 veya >=10 Kişi)", [PAR([C("NO", "On_kişi", "M0.2", s.on_kisi)], [C("NO", "Sıfır_kişi", "M0.3", s.sifir_kisi)]), COIL("Motor", "Q0.0", s.on_kisi || s.sifir_kisi, "(R)")])
       ];
     },
     test(t) {
@@ -1826,11 +1828,16 @@ function registerSim(def) {
       t.assert(t.s.cv === 1, "1 kişi girdiğinde CV=1");
       t.s.start = true; t.scan(100); t.s.start = false;
       t.assert(t.s.motor === true, "1 kişi iken motor çalışmalı");
+      t.s.sensor2 = true; t.scan(100); t.s.sensor2 = false; t.scan(100);
+      t.assert(t.s.cv === 0 && t.s.sifir_kisi === true && t.s.motor === false, "0 kişiye düşünce çalışan motor durmalı");
       t.reset();
-      for (let i = 0; i < 10; i++) { t.s.sensor1 = true; t.scan(100); t.s.sensor1 = false; t.scan(100); }
-      t.assert(t.s.on_kisi === true, "10 kişide on_kisi aktif");
+      for (let i = 0; i < 9; i++) { t.s.sensor1 = true; t.scan(100); t.s.sensor1 = false; t.scan(100); }
+      t.s.start = true; t.scan(100); t.s.start = false;
+      t.assert(t.s.cv === 9 && t.s.motor === true, "9 kişide motor çalışmalı");
+      t.s.sensor1 = true; t.scan(100); t.s.sensor1 = false; t.scan(100);
+      t.assert(t.s.cv === 10 && t.s.on_kisi === true && t.s.motor === false, "10 kişiye ulaşınca çalışan motor durmalı");
       t.s.start = true; t.scan(100);
-      t.assert(t.s.motor === false, "10 kişi iken çalışmamalı");
+      t.assert(t.s.motor === false, "10 kişi iken Start motoru çalıştırmamalı");
     }
   });
 
@@ -6151,7 +6158,7 @@ setInterval(() => {
 /* ============================================================================
    15. İNTERNETE BAĞLANINCA OTOMATİK GÜNCELLEME (PWA + GITHUB SÜRÜM KONTROLÜ)
    ============================================================================ */
-const APP_VERSION = '1.1.0';
+const APP_VERSION = '1.1.1';
 const GH_PAGES_URL = 'https://semihtanis16.github.io/s7-1200-tia-portal-simulator/';
 const RAW_HTML_URL = 'https://raw.githubusercontent.com/SemihTanis16/s7-1200-tia-portal-simulator/main/tia_portal_plc.html';
 const VERSION_URLS = (location.protocol === 'file:')
