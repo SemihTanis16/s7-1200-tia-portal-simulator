@@ -928,7 +928,9 @@ class Ch07Ex03AsansorKisiSayisi(SimBase):
     def _step(self, dt_ms: int) -> None:
         self.on_kisi, self.sifir_kisi = self.ctud(self.sensor1, self.sensor2, self.reset1, self.reset2)
         self.cv = self.ctud.cv
-        if (not self.on_kisi) and (not self.sifir_kisi) and self.start:
+        if self.on_kisi or self.sifir_kisi:
+            self.motor = False
+        elif self.start:
             self.motor = True
 
     def test(self) -> None:
@@ -939,10 +941,15 @@ class Ch07Ex03AsansorKisiSayisi(SimBase):
         assert self.cv == 1
         self.start = True; self.scan(100); self.start = False
         assert self.motor is True
+        self.sensor2 = True; self.scan(100); self.sensor2 = False; self.scan(100)
+        assert self.cv == 0 and self.sifir_kisi is True and self.motor is False  # 0 kişiye düşünce durur
         self.reset()
-        for _ in range(10):
+        for _ in range(9):
             self.sensor1 = True; self.scan(100); self.sensor1 = False; self.scan(100)
-        assert self.on_kisi is True
+        self.start = True; self.scan(100); self.start = False
+        assert self.cv == 9 and self.motor is True
+        self.sensor1 = True; self.scan(100); self.sensor1 = False; self.scan(100)
+        assert self.cv == 10 and self.on_kisi is True and self.motor is False  # 10 kişiye ulaşınca durur
         self.start = True; self.scan(100)
         assert self.motor is False  # 10 kişi iken çalışmaz
 
@@ -3212,7 +3219,7 @@ SIM_META = {
     "7.F3": ("Q0.5=QU(CV>=4) | Q0.6=QD(CV<=0) — CTUD(I0.2, I0.3, I0.4, I0.5)", "lamp", False),
     "7.Ö1": ("CTU(I0.0, N(Q0.0), PV=5) -> P_TRIG -> TOF(10s) -> Q0.0", "lamp", False),
     "7.Ö2": ("Q0.0 = SR(P(I0.0) & ~Q0.1, P(I0.2)) | Q0.1 = CTD(I0.2, I0.1, 20).Q", "warehouse", True),
-    "7.Ö3": ("CTUD(I0.1, I0.2, PV=10) | Q0.0(S) = ~on_kişi & ~sıfır_kişi & I0.0", "elevator", False),
+    "7.Ö3": ("CTUD(I0.1, I0.2, PV=10) | Q0.0(S) = ~on_kişi & ~sıfır_kişi & I0.0 | Q0.0(R) = on_kişi | sıfır_kişi", "elevator", False),
     "7.Ö4": ("Q0.0 = SR(I0.0 & I0.1, I0.2) | CTU(I0.2, 5) -> Q0.1 = SR(QU & I0.1 & I0.3, I0.4)", "conveyor", True),
     "7.Ö5": ("Lamba=SR(I0.0, C.Q & I0.2) | Aşağı -> 3s TON -> Yukarı (3 Çevrim)", "wash", True),
     "7.Ö6": ("CTU(I0.0 & I0.4, 5) | Q0.0=M0.2 & ~I0.3 | Q0.1=TON(5s)", "conveyor", True),
@@ -3351,6 +3358,7 @@ def build_ladder(sim: SimBase) -> List[dict]:
         return [
             _rung("NW1: Kişi Sayacı (0..10)", [_par([_c("NO", "Giren", "I0.1", sim.sensor1, "sensor1")], [_c("NO", "Çıkan", "I0.2", sim.sensor2, "sensor2")]), _b("CTUD", "PV=10", f"Kişi={sim.cv}", sim.sensor1 or sim.sensor2, sim.on_kisi), _coil("On_kişi", "M0.2", sim.on_kisi)]),
             _rung("NW2: Asansör Hareketi", [_c("NC", "On_kişi", "M0.2", sim.on_kisi), _c("NC", "Sıfır_kişi", "M0.3", sim.sifir_kisi), _c("NO", "Start", "I0.0", sim.start, "start"), _coil("Motor", "Q0.0", sim.motor, "(S)")]),
+            _rung("NW3: Güvenlik Durdurma (0 veya >=10 Kişi)", [_par([_c("NO", "On_kişi", "M0.2", sim.on_kisi)], [_c("NO", "Sıfır_kişi", "M0.3", sim.sifir_kisi)]), _coil("Motor", "Q0.0", sim.on_kisi or sim.sifir_kisi, "(R)")]),
         ]
     if c == "7.Ö4":
         return [
