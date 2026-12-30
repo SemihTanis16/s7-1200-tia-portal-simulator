@@ -724,7 +724,7 @@
       <span class="tb-title-txt">TIA Portal V19 — S7-1200 PLC_1 [CPU 1214C DC/DC/DC]</span>
     </div>
     <div class="tb-right">
-      <span id="net-pill" class="net-pill online" title="Sürüm ve bağlantı durumu"><span class="net-dot"></span><span id="net-pill-txt">v1.1.1 · Çevrimiçi</span></span>
+      <span id="net-pill" class="net-pill online" title="Sürüm ve bağlantı durumu"><span class="net-dot"></span><span id="net-pill-txt">v1.1.2 · Çevrimiçi</span></span>
       <span id="cpu-pill" class="cpu-pill"><span class="cpu-dot"></span><span id="cpu-pill-txt">RUN</span></span>
     </div>
   </div>
@@ -3634,19 +3634,53 @@ function registerSim(def) {
     },
     ladder(s) {
       return [
-        RUNG("NW1-2: Tank 1 (3kW) & Tank 2 (2kW)", [C("NO", "S2 Boş", "I0.1", s.s2, "s2"), B("SR", "R1=S1|P2&P3", "3kW", s.p1, s.p1), COIL("P1 (3kW)", "Q0.0", s.p1), C("NO", "S4 Boş", "I0.3", s.s4, "s4"), B("SR", "R1=S3|P1&P3", "2kW", s.p2, s.p2), COIL("P2 (2kW)", "Q0.1", s.p2)]),
-        RUNG("NW3-4: Tank 3 (7kW) & Tank 4 (5kW)", [C("NO", "S6 Boş", "I0.5", s.s6, "s6"), B("SR", "R1=S5|P1P2|P4", "7kW", s.p3, s.p3), COIL("P3 (7kW)", "Q0.2", s.p3), C("NO", "S8 Boş", "I0.7", s.s8, "s8"), B("SR", "R1=S7|P3", "5kW", s.p4, s.p4), COIL("P4 (5kW)", "Q0.3", s.p4)])
+        RUNG("NW1: Tank 1 Pompası — P1 (3 kW)", [
+          C("NO", "S2 Boş", "I0.1", s.s2, "s2"),
+          C("NC", "S1 Dolu", "I0.0", s.s1, "s1"),
+          B("SR", "R1=S1|(P2&P3)", s.s1 ? "R1:S1" : ((s.p2 && s.p3) ? "R1:10kW" : (s.p1 ? "Q=1" : "Q=0")), s.s2 || s.p1, s.p1),
+          COIL("P1 (3kW)", "Q0.0", s.p1)
+        ]),
+        RUNG("NW2: Tank 2 Pompası — P2 (2 kW)", [
+          C("NO", "S4 Boş", "I0.3", s.s4, "s4"),
+          C("NC", "S3 Dolu", "I0.2", s.s3, "s3"),
+          B("SR", "R1=S3|(P1&P3)", s.s3 ? "R1:S3" : ((s.p1 && s.p3) ? "R1:10kW" : (s.p2 ? "Q=1" : "Q=0")), s.s4 || s.p2, s.p2),
+          COIL("P2 (2kW)", "Q0.1", s.p2)
+        ]),
+        RUNG("NW3: Tank 3 Pompası — P3 (7 kW)", [
+          C("NO", "S6 Boş", "I0.5", s.s6, "s6"),
+          C("NC", "S5 Dolu", "I0.4", s.s5, "s5"),
+          B("SR", "R1=S5|P1P2|P4", s.s5 ? "R1:S5" : (((s.p1 && s.p2) || s.p4) ? "R1:10kW" : (s.p3 ? "Q=1" : "Q=0")), s.s6 || s.p3, s.p3),
+          COIL("P3 (7kW)", "Q0.2", s.p3)
+        ]),
+        RUNG("NW4: Tank 4 Pompası — P4 (5 kW)", [
+          C("NO", "S8 Boş", "I0.7", s.s8, "s8"),
+          C("NC", "S7 Dolu", "I0.6", s.s7, "s7"),
+          B("SR", "R1=S7|P3", s.s7 ? "R1:S7" : (s.p3 ? "R1:10kW" : (s.p4 ? "Q=1" : "Q=0")), s.s8 || s.p4, s.p4),
+          COIL("P4 (5kW)", "Q0.3", s.p4)
+        ])
       ];
     },
     test(t) {
       t.reset();
+      // P1(3)+P2(2)+P4(5)=10kW iken P3(7) kilitli
       t.s.s2 = true; t.s.s4 = true; t.s.s8 = true; t.scan(100);
       t.assert(t.s.p1 && t.s.p2 && t.s.p4 && t.s.toplam_kw === 10, "P1+P2+P4 = 10 kW");
       t.s.s6 = true; t.scan(100);
       t.assert(!t.s.p3 && t.s.toplam_kw <= 10, "P3 kilitli, güç <= 10 kW");
+      // P1(3)+P3(7)=10kW iken P2(2) ve P4(5) kilitli; S1 dolunca bekleyen P2 devreye girer (2+7=9kW)
+      t.reset();
+      t.s.s2 = true; t.s.s6 = true; t.scan(100);
+      t.assert(t.s.p1 && t.s.p3 && t.s.toplam_kw === 10, "P1+P3 = 10 kW");
+      t.s.s4 = true; t.s.s8 = true; t.scan(100);
+      t.assert(!t.s.p2 && !t.s.p4 && t.s.toplam_kw === 10, "P2 ve P4 kilitli, güç = 10 kW");
+      t.s.s1 = true; t.s.s2 = false; t.scan(100);
+      t.assert(!t.s.p1 && t.s.p2 && t.s.p3 && !t.s.p4 && t.s.toplam_kw === 9, "P1 durunca bekleyen P2 devreye girer (9 kW)");
+      // P3(7) çalışırken P4(5) kilitli; S5 dolunca P3 durur ve bekleyen P4 başlar
       t.reset();
       t.s.s6 = true; t.scan(100); t.assert(t.s.p3 && t.s.toplam_kw === 7, "P3 = 7 kW");
-      t.s.s8 = true; t.scan(100); t.assert(!t.s.p4 && t.s.toplam_kw <= 10, "P4 kilitli, güç <= 10 kW");
+      t.s.s8 = true; t.scan(100); t.assert(!t.s.p4 && t.s.toplam_kw === 7, "P4 kilitli, güç = 7 kW");
+      t.s.s5 = true; t.s.s6 = false; t.scan(100);
+      t.assert(!t.s.p3 && t.s.p4 && t.s.toplam_kw === 5, "P3 durunca bekleyen P4 devreye girer (5 kW)");
     }
   });
 })();
@@ -4296,7 +4330,7 @@ class PlantEngine {
   constructor() { this.reset(); }
   reset() {
     this.pos = 0; this.pos2 = 0; this.level = 0;
-    this.levels = [50, 50, 50, 50];
+    this.levels = [15, 15, 15, 15];
     this.rotor = 0; this.belt = 0; this.wave = [];
     this.pkgTimer = 0;
     this.autoPlant = true;
@@ -4396,10 +4430,16 @@ class PlantEngine {
       if (auto) { s.asagida = this.pos <= 1; s.yukarida = this.pos >= 99; }
     } else if (code === '12.Ö10') {
       const pumps = [s.p1, s.p2, s.p3, s.p4];
-      for (let i = 0; i < 4; i++) if (pumps[i]) this.levels[i] = Math.min(100, this.levels[i] + dtS * 25);
-      if (auto) {
-        s.s1 = this.levels[0] >= 99; s.s3 = this.levels[1] >= 99;
-        s.s5 = this.levels[2] >= 99; s.s7 = this.levels[3] >= 99;
+      const empties = ['s2', 's4', 's6', 's8'];
+      const fulls = ['s1', 's3', 's5', 's7'];
+      for (let i = 0; i < 4; i++) {
+        if (pumps[i]) {
+          this.levels[i] = Math.min(100, this.levels[i] + dtS * 14);
+          if (auto) {
+            if (this.levels[i] >= 25) s[empties[i]] = false;
+            if (this.levels[i] >= 99) s[fulls[i]] = true;
+          }
+        }
       }
     } else if (code === '12.Ö20') {
       if (s.y1 || s.y2) this.level = Math.min(100, this.level + dtS * 22);
@@ -4600,11 +4640,16 @@ const CURATED_GUIDES = {
     ]
   },
   '12.Ö10': {
-    steps: ['T1 (3kW) ve T3 (7kW) aynı anda çalışabilir (Toplam = 10 kW).', 'Sınır aşılacak 3. bir pompa seçildiğinde güç limiti engeller.'],
+    steps: [
+      'T1 (3kW) için S2 Boş (%I0.1) ve T3 (7kW) için S6 Boş (%I0.5) verin → Toplam = 10 kW.',
+      'S8 Boş (%I0.7) verildiğinde T4 (5kW) 10 kW sınırı nedeniyle kilitlenir (10kW KİLİT).',
+      'S1 Dolu (%I0.0) verdiğinizde T1 durur; HMI’daki "H Boşalt" vanasıyla tankı boşaltıp yeniden doldurabilirsiniz.'
+    ],
     demo: [
-      { at: 250, step: 0, msg: 'T1 (3kW) talep ediliyor...', fn: () => setInputValue('s2', true) },
-      { at: 1300, step: 0, msg: 'T3 (7kW) eklendi — Toplam 10 kW!', fn: () => setInputValue('s6', true) },
-      { at: 2600, step: 1, msg: 'T4 (5kW) denendi — 10 kW limiti korundu!', fn: () => setInputValue('s8', true) }
+      { at: 250, step: 0, msg: 'T1 (3kW) başlatıldı (S2 Boş)...', fn: () => setInputValue('s2', true) },
+      { at: 1400, step: 0, msg: 'T3 (7kW) eklendi — Toplam 10 kW!', fn: () => setInputValue('s6', true) },
+      { at: 2700, step: 1, msg: 'T4 (5kW) talep edildi — 10kW KİLİT aktif!', fn: () => setInputValue('s8', true) },
+      { at: 4400, step: 2, msg: 'T1 doldu (S1=1) → P1 durdu, T3 (7kW) çalışmaya devam!', fn: () => setInputValue('s1', true) }
     ]
   },
   '12.Ö15': {
@@ -5237,8 +5282,23 @@ function setInputValue(key, val) {
   if (!activeSim || !key) return;
   const tag = (activeSim.inputs || []).find(t => t.key === key);
   if (!tag) return;
-  if (tag.kind === 'bool') simState[key] = Boolean(val);
-  else if (tag.kind === 'int') simState[key] = parseInt(val, 10) || 0;
+  if (tag.kind === 'bool') {
+    simState[key] = Boolean(val);
+    if (activeSim.code === '12.Ö10' && plant.autoPlant) {
+      const fullKeys = ['s1', 's3', 's5', 's7'];
+      const emptyKeys = ['s2', 's4', 's6', 's8'];
+      const fi = fullKeys.indexOf(key);
+      if (fi >= 0 && simState[key]) {
+        plant.levels[fi] = 100;
+        simState[emptyKeys[fi]] = false;
+      }
+      const ei = emptyKeys.indexOf(key);
+      if (ei >= 0 && simState[key] && (plant.levels[ei] >= 90 || simState[fullKeys[ei]])) {
+        plant.levels[ei] = 10;
+        simState[fullKeys[ei]] = false;
+      }
+    }
+  } else if (tag.kind === 'int') simState[key] = parseInt(val, 10) || 0;
   else simState[key] = parseFloat(val) || 0;
   if (cpuMode === 'RUN') {
     if (typeof window._v110ApplyInputFaults === 'function') window._v110ApplyInputFaults(simState);
@@ -5275,6 +5335,22 @@ window.toggleNetwork = function(ri) {
   if (collapsedNetworks.has(ri)) collapsedNetworks.delete(ri);
   else collapsedNetworks.add(ri);
   renderLadder();
+};
+
+window._drainTank12O10 = function(i) {
+  if (!activeSim || activeSim.code !== '12.Ö10') return;
+  const fullKeys = ['s1', 's3', 's5', 's7'];
+  const emptyKeys = ['s2', 's4', 's6', 's8'];
+  plant.levels[i] = 5;
+  simState[fullKeys[i]] = false;
+  simState[emptyKeys[i]] = true;
+  if (cpuMode === 'RUN') {
+    activeSim.step(simState, 0);
+    plant.update(activeSim.code, simState, 0);
+    recordTraceSample();
+  }
+  updateDynamicViews();
+  showToast(`Tank ${i + 1} manuel vana (H) ile boşaltıldı`);
 };
 
 /* ============================================================================
@@ -5679,16 +5755,34 @@ function renderPhysical() {
   } else if (v === 'tank') {
     if (activeSim.code === '12.Ö10') {
       const pumps = [o.p1, o.p2, o.p3, o.p4];
+      const empties = [o.s2, o.s4, o.s6, o.s8];
+      const fulls = [o.s1, o.s3, o.s5, o.s7];
+      const fullNames = ['S1', 'S3', 'S5', 'S7'];
+      const empNames = ['S2', 'S4', 'S6', 'S8'];
       const kws = ['3kW','2kW','7kW','5kW'];
+      let anyLocked = false;
       s = pumps.map((on, i) => {
-        const x = 28 + i * 82, h = (pl.levels[i] / 100) * 110;
-        return `<rect x="${x}" y="35" width="58" height="115" rx="6" fill="#e2e8f0" stroke="${on ? '#22c55e' : '#64748b'}" stroke-width="2.5"/>
-          <rect x="${x+2}" y="${148 - h}" width="54" height="${h}" rx="4" fill="#38bdf8"/>
-          <text x="${x+29}" y="25" text-anchor="middle" fill="${lblCol}" font-size="11" font-weight="700">T${i+1} (${kws[i]})</text>
-          <text x="${x+29}" y="170" text-anchor="middle" fill="${on ? '#22c55e' : lblSub}" font-size="11" font-weight="800">${on ? 'POMPA ON' : 'DURDU'}</text>`;
+        const x = 26 + i * 83, lv = Math.max(0, Math.min(100, pl.levels[i])), h = (lv / 100) * 96;
+        const locked = !on && Boolean(empties[i]) && !Boolean(fulls[i]);
+        if (locked) anyLocked = true;
+        const stTxt = on ? 'POMPA ON' : (locked ? '10kW KİLİT' : (fulls[i] ? 'DOLU' : 'DURDU'));
+        const stCol = on ? '#16a34a' : (locked ? '#dc2626' : (fulls[i] ? '#2563eb' : lblSub));
+        return `<rect x="${x}" y="28" width="58" height="100" rx="6" fill="#e2e8f0" stroke="${on ? '#22c55e' : (locked ? '#dc2626' : '#64748b')}" stroke-width="2.5"/>
+          <rect x="${x+2}" y="${126 - h}" width="54" height="${h}" rx="4" fill="${locked ? '#fca5a5' : '#38bdf8'}"/>
+          <circle cx="${x+58}" cy="40" r="4.5" fill="${fulls[i] ? '#2563eb' : '#cbd5e1'}" stroke="#334155" stroke-width="1"/>
+          <text x="${x+63}" y="43" fill="${fulls[i] ? '#2563eb' : lblSub}" font-size="8.5" font-weight="700">${fullNames[i]}</text>
+          <circle cx="${x+58}" cy="116" r="4.5" fill="${empties[i] ? '#f59e0b' : '#cbd5e1'}" stroke="#334155" stroke-width="1"/>
+          <text x="${x+63}" y="119" fill="${empties[i] ? '#d97706' : lblSub}" font-size="8.5" font-weight="700">${empNames[i]}</text>
+          <text x="${x+29}" y="82" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">%${Math.round(lv)}</text>
+          <text x="${x+29}" y="18" text-anchor="middle" fill="${lblCol}" font-size="10.5" font-weight="700">T${i+1} (${kws[i]})</text>
+          <text x="${x+29}" y="148" text-anchor="middle" fill="${stCol}" font-size="10" font-weight="800">${stTxt}</text>
+          <g style="cursor:pointer;" onclick="window._drainTank12O10(${i})"><title>Tank ${i+1} manuel boşaltma vanası (H)</title>
+            <rect x="${x+3}" y="158" width="52" height="22" rx="4" fill="#334155" stroke="#64748b" stroke-width="1"/>
+            <text x="${x+29}" y="173" text-anchor="middle" fill="#f8fafc" font-size="9.5" font-weight="700">H Boşalt</text>
+          </g>`;
       }).join('');
-      statusTxt = `TOPLAM GÜÇ: ${o.toplam_kw} kW / 10 kW`;
-      pillCls = o.toplam_kw > 0 ? 'on' : '';
+      statusTxt = `TOPLAM GÜÇ: ${o.toplam_kw} kW / 10 kW` + (anyLocked ? ' · GÜÇ LİMİTİ AKTİF' : '');
+      pillCls = anyLocked ? 'err' : (o.toplam_kw > 0 ? 'on' : '');
     } else {
       let pct = 50;
       if (activeSim.code === '12.Ö20') pct = pl.level;
@@ -6158,7 +6252,7 @@ setInterval(() => {
 /* ============================================================================
    15. İNTERNETE BAĞLANINCA OTOMATİK GÜNCELLEME (PWA + GITHUB SÜRÜM KONTROLÜ)
    ============================================================================ */
-const APP_VERSION = '1.1.1';
+const APP_VERSION = '1.1.2';
 const GH_PAGES_URL = 'https://semihtanis16.github.io/s7-1200-tia-portal-simulator/';
 const RAW_HTML_URL = 'https://raw.githubusercontent.com/SemihTanis16/s7-1200-tia-portal-simulator/main/tia_portal_plc.html';
 const VERSION_URLS = (location.protocol === 'file:')
