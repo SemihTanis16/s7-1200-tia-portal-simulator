@@ -1,7 +1,7 @@
 {
-  "version": "1.1.1",
-  "updatedAt": "2026-12-29",
-  "notes": "v1.1.1: [7.Ö3] Asansör kabini kişi sayısı düzeltmesi — kişi sayısı 0 veya >=10 olduğunda çalışan motor (Q0.0) güvenlik Reset (R) ağıyla (NW3) otomatik durduruluyor.",
+  "version": "1.1.2",
+  "updatedAt": "2026-12-30",
+  "notes": "v1.1.2: [12.Ö10] 4 Tank Pompası (Maks. 10 kW) düzeltildi — 4 bağımsız LAD Network (NW1..NW4), S1/S3/S5/S7 tıklanabilir kontaklar, çakışmayan Otomatik Sensör + manuel H Boşalt vanaları ve 10kW KİLİT göstergesi eklendi.",
   "pagesUrl": "https://semihtanis16.github.io/s7-1200-tia-portal-simulator/",
   "downloadUrl": "https://raw.githubusercontent.com/SemihTanis16/s7-1200-tia-portal-simulator/main/tia_portal_plc.html"
 }
