@@ -1,6 +1,6 @@
 // Service Worker — TIA Portal V19 S7-1200 PLC Simülatörü
 // İnternet yokken önbellekten çevrimdışı çalışır; internet bağlanınca GitHub'daki son sürümü çeker.
-const CACHE_NAME = 'tia-plc-v1.1.1';
+const CACHE_NAME = 'tia-plc-v1.1.2';
 const PRECACHE_URLS = [
   './',
   './index.html',
