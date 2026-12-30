@@ -2437,8 +2437,17 @@ class Ch12Ex10DortTankGucSiniri(SimBase):
         self.s6 = True; self.scan(100)
         assert not self.p3 and self.toplam_kw <= 10
         self.reset()
+        self.s2 = self.s6 = True; self.scan(100)
+        assert self.p1 and self.p3 and self.toplam_kw == 10
+        self.s4 = self.s8 = True; self.scan(100)
+        assert not self.p2 and not self.p4 and self.toplam_kw == 10
+        self.s1 = True; self.s2 = False; self.scan(100)
+        assert not self.p1 and self.p2 and self.p3 and not self.p4 and self.toplam_kw == 9
+        self.reset()
         self.s6 = True; self.scan(100); assert self.p3 and self.toplam_kw == 7
-        self.s8 = True; self.scan(100); assert not self.p4 and self.toplam_kw <= 10
+        self.s8 = True; self.scan(100); assert not self.p4 and self.toplam_kw == 7
+        self.s5 = True; self.s6 = False; self.scan(100)
+        assert not self.p3 and self.p4 and self.toplam_kw == 5
 
 
 class Ch12Ex11HidrolikPresCiftEtkili(SimBase):
@@ -3502,8 +3511,10 @@ def build_ladder(sim: SimBase) -> List[dict]:
         ]
     if c == "12.Ö10":
         return [
-            _rung("NW1-2: Tank 1 (3kW) & Tank 2 (2kW)", [_c("NO", "S2 Boş", "I0.1", sim.s2, "s2"), _b("SR", "R1=S1|P2&P3", "3kW", sim.p1, sim.p1), _coil("P1 (3kW)", "Q0.0", sim.p1), _c("NO", "S4 Boş", "I0.3", sim.s4, "s4"), _b("SR", "R1=S3|P1&P3", "2kW", sim.p2, sim.p2), _coil("P2 (2kW)", "Q0.1", sim.p2)]),
-            _rung("NW3-4: Tank 3 (7kW) & Tank 4 (5kW)", [_c("NO", "S6 Boş", "I0.5", sim.s6, "s6"), _b("SR", "R1=S5|P1P2|P4", "7kW", sim.p3, sim.p3), _coil("P3 (7kW)", "Q0.2", sim.p3), _c("NO", "S8 Boş", "I0.7", sim.s8, "s8"), _b("SR", "R1=S7|P3", "5kW", sim.p4, sim.p4), _coil("P4 (5kW)", "Q0.3", sim.p4)]),
+            _rung("NW1: Tank 1 Pompası — P1 (3 kW)", [_c("NO", "S2 Boş", "I0.1", sim.s2, "s2"), _c("NC", "S1 Dolu", "I0.0", sim.s1, "s1"), _b("SR", "R1=S1|(P2&P3)", "R1:S1" if sim.s1 else ("R1:10kW" if (sim.p2 and sim.p3) else ("Q=1" if sim.p1 else "Q=0")), sim.s2 or sim.p1, sim.p1), _coil("P1 (3kW)", "Q0.0", sim.p1)]),
+            _rung("NW2: Tank 2 Pompası — P2 (2 kW)", [_c("NO", "S4 Boş", "I0.3", sim.s4, "s4"), _c("NC", "S3 Dolu", "I0.2", sim.s3, "s3"), _b("SR", "R1=S3|(P1&P3)", "R1:S3" if sim.s3 else ("R1:10kW" if (sim.p1 and sim.p3) else ("Q=1" if sim.p2 else "Q=0")), sim.s4 or sim.p2, sim.p2), _coil("P2 (2kW)", "Q0.1", sim.p2)]),
+            _rung("NW3: Tank 3 Pompası — P3 (7 kW)", [_c("NO", "S6 Boş", "I0.5", sim.s6, "s6"), _c("NC", "S5 Dolu", "I0.4", sim.s5, "s5"), _b("SR", "R1=S5|P1P2|P4", "R1:S5" if sim.s5 else ("R1:10kW" if ((sim.p1 and sim.p2) or sim.p4) else ("Q=1" if sim.p3 else "Q=0")), sim.s6 or sim.p3, sim.p3), _coil("P3 (7kW)", "Q0.2", sim.p3)]),
+            _rung("NW4: Tank 4 Pompası — P4 (5 kW)", [_c("NO", "S8 Boş", "I0.7", sim.s8, "s8"), _c("NC", "S7 Dolu", "I0.6", sim.s7, "s7"), _b("SR", "R1=S7|P3", "R1:S7" if sim.s7 else ("R1:10kW" if sim.p3 else ("Q=1" if sim.p4 else "Q=0")), sim.s8 or sim.p4, sim.p4), _coil("P4 (5kW)", "Q0.3", sim.p4)]),
         ]
     if c == "12.Ö11":
         return [
@@ -3752,11 +3763,16 @@ class PlantEngine:
         # 4 Tank 10kW (12.Ö10)
         elif c == "12.Ö10":
             pumps = (sim.p1, sim.p2, sim.p3, sim.p4)
+            empties = ["s2", "s4", "s6", "s8"]
+            fulls = ["s1", "s3", "s5", "s7"]
             for i in range(4):
                 if pumps[i]:
-                    self.levels[i] = min(100.0, self.levels[i] + dt_s * 25.0)
-            if auto:
-                sim.s1, sim.s3, sim.s5, sim.s7 = [lv >= 99.0 for lv in self.levels]
+                    self.levels[i] = min(100.0, self.levels[i] + dt_s * 14.0)
+                    if auto:
+                        if self.levels[i] >= 25.0:
+                            setattr(sim, empties[i], False)
+                        if self.levels[i] >= 99.0:
+                            setattr(sim, fulls[i], True)
 
         # Kazan Kontrol Sistemi (12.Ö20)
         elif c == "12.Ö20":
